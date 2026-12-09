@@ -1,0 +1,6 @@
+Inter, Schibsted Grotesk and IBM Plex Mono are distributed under the SIL Open Font License 1.1.
+https://openfontlicense.org
+
+Inter: Copyright The Inter Project Authors (https://github.com/rsms/inter)
+Schibsted Grotesk: Copyright The Schibsted Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+IBM Plex Mono: Copyright IBM Corp. (https://github.com/IBM/plex)

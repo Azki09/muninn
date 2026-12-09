@@ -1,0 +1,7 @@
+# Store text with LF and check it out with LF everywhere.
+* text=auto eol=lf
+*.pcap binary
+*.pcapng binary
+*.png binary
+*.woff2 binary
+*.zip binary

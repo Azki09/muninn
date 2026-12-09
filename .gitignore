@@ -1,0 +1,26 @@
+# Recordings are saved here by default. They hold real network traffic: never commit them.
+captures/
+
+# Any other capture file, except the synthetic samples
+*.pcap
+*.pcapng
+*.pcap.gz
+*.pcapng.gz
+*.cap
+!samples/demo/*.pcap
+
+# Design drafts and local files that are not part of the app
+mockup/
+*.zip
+logo_test.png
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

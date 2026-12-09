@@ -1,0 +1,68 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never attach a real capture file**: it can hold
+        passwords and other people's data. Remove any address, device name or
+        result you do not want to make public before you send this.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Opening a capture file
+        - Recording (Listen)
+        - The audit (Summary, Story, Devices or Packets)
+        - Starting or closing the app
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Muninn version
+      description: Run python app.py --version.
+      placeholder: "Muninn 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: Windows 11, Ubuntu 24.04, Fedora 41...
+    validations:
+      required: true
+  - type: input
+    id: wireshark
+    attributes:
+      label: Wireshark version
+      description: Shown at the top of the app, or run tshark --version (first line).
+      placeholder: "Wireshark 4.2.2"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.3"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Firefox 133, Chrome 131...
+  - type: textarea
+    id: output
+    attributes:
+      label: Error message
+      description: From the red box in the app, or the window where app.py runs.
+      render: text

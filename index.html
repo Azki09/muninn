@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{APP}}</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22340%20121%20765%20765%22%3E%3Cpath%20fill%3D%22%233CC4BA%22%20d%3D%22M577%20322L640%20322L457%20510C540%20455%20680%20425%20790%20478C730%20452%20600%20450%20500%20515C430%20560%20375%20635%20352%20707C440%20650%20560%20610%20655%20614L597%20765C720%20710%20830%20660%20865%20610C895%20565%20885%20520%20880%20480C875%20430%20930%20402%201000%20398C1040%20396%201075%20400%201093%20407C1060%20370%201010%20330%20912%20310C870%20270%20790%20240%20735%20242C670%20245%20610%20280%20577%20322Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 500 700; font-display: swap; src: url("/fonts/schibsted-grotesk.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400 600; font-display: swap; src: url("/fonts/inter.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("/fonts/plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("/fonts/plex-mono-500.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("/fonts/plex-mono-600.woff2") format("woff2"); }
+:root {
+  --bg: #F2F4F3; --surface: #FFFFFF; --surface-2: #E9EDEB; --line: #D2D9D6;
+  --ink: #132024; --ink-2: #4A5A5E; --ink-3: #7B898C;
+  --accent: #0B7A75; --accent-ink: #FFFFFF; --accent-soft: #D7EEEB;
+  --rec: #C8371D; --rec-soft: #FBE3DD; --warn: #9B5B00; --warn-soft: #FBEBD3; --good: #27794A; --good-soft: #DDF1E4;
+  --c-dns: #1C7C9A; --c-tls: #7246C2; --c-quic: #3E58C9; --c-http: #2E8540; --c-arp: #B26A12; --c-icmp: #B6407A; --c-tcp: #5B6B78; --c-local: #8A7A2E;
+  --rail: #132024; --rail-ink: #B9C6C8; --rail-on: #FFFFFF;
+  --sacred: #8C6A1C; --sacred-soft: #F4ECD8; --sacred-ink: #FFFFFF;
+  --f-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1315; --surface: #151C1F; --surface-2: #1C2528; --line: #29353A;
+    --ink: #E4ECEC; --ink-2: #A5B4B6; --ink-3: #75868A;
+    --accent: #3CC4BA; --accent-ink: #062523; --accent-soft: #123432;
+    --rec: #FF7A5C; --rec-soft: #3A1C15; --warn: #E7A64A; --warn-soft: #33250F; --good: #5FCB8C; --good-soft: #13301F;
+    --c-dns: #5BC1DF; --c-tls: #B596F4; --c-quic: #8DA2FF; --c-http: #73CF83; --c-arp: #EDAA55; --c-icmp: #F08DBC; --c-tcp: #9AAAB6; --c-local: #D5C46E;
+    --rail: #0A0F11; --rail-ink: #8A9A9D; --rail-on: #FFFFFF;
+    --sacred: #D9B565; --sacred-soft: #2E2511; --sacred-ink: #1E1606;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1315; --surface: #151C1F; --surface-2: #1C2528; --line: #29353A;
+  --ink: #E4ECEC; --ink-2: #A5B4B6; --ink-3: #75868A;
+  --accent: #3CC4BA; --accent-ink: #062523; --accent-soft: #123432;
+  --rec: #FF7A5C; --rec-soft: #3A1C15; --warn: #E7A64A; --warn-soft: #33250F; --good: #5FCB8C; --good-soft: #13301F;
+  --c-dns: #5BC1DF; --c-tls: #B596F4; --c-quic: #8DA2FF; --c-http: #73CF83; --c-arp: #EDAA55; --c-icmp: #F08DBC; --c-tcp: #9AAAB6; --c-local: #D5C46E;
+  --rail: #0A0F11; --rail-ink: #8A9A9D; --rail-on: #FFFFFF;
+  --sacred: #D9B565; --sacred-soft: #2E2511; --sacred-ink: #1E1606;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-body); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--f-display); }
+p { margin: 0; }
+code, .mono { font-family: var(--f-mono); }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--ink-3); } .soft { color: var(--ink-2); }
+.label { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+
+.shell { display: grid; grid-template-columns: 76px minmax(0, 1fr); min-height: 100%; }
+.rail { background: var(--rail); color: var(--rail-ink); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; padding-left: env(safe-area-inset-left, 0px); position: sticky; top: 0; height: 100vh; }
+.logo { width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: 14px; color: var(--rail-on); }
+.rail button { width: 62px; border: 0; background: none; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 0; border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 500; position: relative; }
+.rail button svg { width: 22px; height: 22px; }
+.rail button:hover { color: var(--rail-on); background: rgba(255,255,255,.06); }
+.rail button[aria-current="true"] { color: var(--rail-on); background: rgba(255,255,255,.1); }
+.rail .live-dot { position: absolute; top: 7px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 2px var(--rail); }
+.rail .spacer { flex: 1; }
+.rail .theme { font-size: 10.5px; }
+
+.main { min-width: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 28px; display: flex; flex-direction: column; gap: 16px; }
+.topline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topline h1 { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+.topline .tagline { font-size: 12.5px; font-style: italic; color: var(--ink-3); margin-right: 4px; }
+.topline .badge { font: 500 11.5px var(--f-mono); padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); }
+.topline .badge.ex { background: var(--warn-soft); color: var(--warn); }
+.topline .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--ink-3); }
+.btn.go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.rec { background: var(--rec); border-color: var(--rec); color: #fff; font-weight: 600; }
+.btn.small { padding: 4px 10px; font-size: 12.5px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+
+/* LISTEN ----------------------------------------------------------- */
+.listen { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.sentence-card { padding: 28px 30px; display: flex; flex-direction: column; gap: 20px; }
+.sentence { font-family: var(--f-display); font-size: clamp(24px, 3.2vw, 38px); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+.slot { display: inline-flex; align-items: baseline; gap: 6px; border: 0; border-bottom: 3px solid var(--accent); background: var(--accent-soft); color: var(--accent); padding: 0 10px; border-radius: 6px 6px 2px 2px; cursor: pointer; font: inherit; }
+.slot::after { content: "▾"; font-size: .45em; opacity: .7; }
+.slot:hover { filter: brightness(1.04); }
+.slot[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 10px; background: var(--surface-2); }
+.choice { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 2px; min-width: 150px; flex: 1 1 150px; }
+.choice b { font-weight: 600; }
+.choice small { color: var(--ink-3); font-size: 12px; }
+.choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.choice .meter { display: flex; gap: 2px; align-items: flex-end; height: 14px; margin-top: 4px; }
+.choice .meter i { width: 3px; background: var(--accent); border-radius: 1px; }
+.go-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.go-row .big { font-size: 16px; padding: 11px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px; }
+.go-row .big .d { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.under { font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.under b { color: var(--ink-2); font-weight: 500; }
+details.adv { border-top: 1px solid var(--line); padding-top: 14px; }
+details.adv summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+.adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.adv-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.adv-grid input, .adv-grid select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); font-family: var(--f-mono); font-size: 13px; }
+.ok { color: var(--good); font-size: 12px; }
+.questions { display: flex; flex-direction: column; gap: 10px; }
+.questions h2 { font-size: 18px; }
+.qlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.q { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 12px 14px; cursor: pointer; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; align-items: start; }
+.q:hover { border-color: var(--accent); }
+.q .ic { grid-row: 1 / 3; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font: 600 12px var(--f-mono); color: #fff; }
+.q b { font-weight: 600; }
+.q span { color: var(--ink-2); font-size: 13px; }
+.aside { display: flex; flex-direction: column; gap: 12px; }
+.aside .card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.aside h3 { font-size: 15px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+.check .m { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--good-soft); color: var(--good); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.drop { border: 2px dashed var(--line); border-radius: var(--r); padding: 18px 16px; text-align: center; color: var(--ink-2); display: flex; flex-direction: column; gap: 8px; align-items: center; background: var(--surface); }
+.drop b { color: var(--ink); }
+.note { font-size: 12.5px; color: var(--ink-2); padding: 10px 12px; border-radius: 8px; background: var(--warn-soft); }
+
+/* CAPTURE ---------------------------------------------------------- */
+.cap-head { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.cap-head .what { display: flex; flex-direction: column; }
+.cap-head .what h2 { font-size: 22px; }
+.recpill { display: inline-flex; align-items: center; gap: 8px; font: 600 12px var(--f-mono); color: var(--rec); background: var(--rec-soft); padding: 3px 10px; border-radius: 999px; }
+.recpill i { width: 8px; height: 8px; border-radius: 50%; background: var(--rec); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .recpill i { animation: none; } }
+.figs { display: flex; gap: 22px; flex-wrap: wrap; }
+.fig b { display: block; font: 500 20px var(--f-mono); font-variant-numeric: tabular-nums; }
+.fig span { font-size: 11.5px; color: var(--ink-3); }
+.cap-head .right { margin-left: auto; display: flex; gap: 8px; }
+
+.timeline { padding: 12px 14px 8px; display: flex; flex-direction: column; gap: 6px; }
+.tl-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
+.tl-svg { width: 100%; height: 96px; display: block; }
+.tl-axis { display: flex; justify-content: space-between; font: 11px var(--f-mono); color: var(--ink-3); }
+
+.lenses { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 10px; align-self: flex-start; }
+.lenses button { border: 0; background: none; padding: 6px 14px; border-radius: 7px; cursor: pointer; font-weight: 500; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; }
+.lenses button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.lenses small { font: 11px var(--f-mono); color: var(--ink-3); }
+.lens-row { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; }
+.search { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; min-width: 0; }
+.search input { border: 0; background: none; flex: 1; min-width: 0; outline: none; font-family: var(--f-mono); font-size: 13px; }
+.search .hint { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; align-items: start; }
+
+/* Story */
+.story { display: flex; flex-direction: column; }
+.ev { display: grid; grid-template-columns: 62px 4px minmax(0, 1fr) auto; gap: 0 14px; padding: 12px 16px; border-top: 1px solid var(--line); cursor: pointer; }
+.ev:first-child { border-top: 0; }
+.ev:hover { background: var(--surface-2); }
+.ev.sel { background: var(--accent-soft); }
+.ev time { font: 12px var(--f-mono); color: var(--ink-3); padding-top: 2px; }
+.ev .stripe { border-radius: 2px; background: var(--c); }
+.ev h4 { margin: 0; font-size: 14.5px; font-weight: 600; }
+.ev p { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.ev .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.ptag { font: 600 11px var(--f-mono); padding: 1px 7px; border-radius: 5px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+.flag { font: 600 11px var(--f-mono); padding: 1px 7px; border-radius: 5px; color: var(--warn); background: var(--warn-soft); }
+.ev .meta { text-align: right; font: 12px var(--f-mono); color: var(--ink-3); white-space: nowrap; }
+.dns { --c: var(--c-dns); } .tls { --c: var(--c-tls); } .quic { --c: var(--c-quic); } .http { --c: var(--c-http); }
+.arp { --c: var(--c-arp); } .icmp { --c: var(--c-icmp); } .tcp { --c: var(--c-tcp); } .local { --c: var(--c-local); }
+
+/* Map */
+.map { padding: 10px; }
+.map svg { width: 100%; height: auto; display: block; }
+.map text { font-family: var(--f-body); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 8px 8px; font-size: 12px; color: var(--ink-2); }
+
+/* Packets (expert) */
+.ptable { overflow: auto; max-height: 560px; }
+table { border-collapse: collapse; width: 100%; font: inherit; color: inherit; }
+th { position: sticky; top: 0; background: var(--surface); text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 6px 10px; border-bottom: 1px solid var(--line); font: 12.5px var(--f-mono); white-space: nowrap; }
+td.inf { font-family: var(--f-body); white-space: normal; min-width: 220px; }
+tbody tr { cursor: pointer; }
+tbody tr td:first-child { box-shadow: inset 3px 0 0 var(--c); }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.sel { background: var(--accent-soft); }
+
+/* Inspector drawer */
+.inspector { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 0; overflow: hidden; }
+.ins-head { padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 8px; }
+.ins-head h3 { font-size: 19px; }
+.route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.node { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; min-width: 0; }
+.node b { font: 500 12.5px var(--f-mono); overflow-wrap: anywhere; }
+.node small { color: var(--ink-3); font-size: 11.5px; }
+.route .arr { color: var(--ink-3); font-size: 18px; }
+.ins-sec { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.strip { display: flex; height: 34px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.strip button { border: 0; padding: 0 6px; cursor: pointer; color: #fff; font: 600 11px var(--f-mono); background: var(--c); min-width: 26px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: .55; }
+.strip button[aria-pressed="true"] { opacity: 1; outline: 2px solid var(--ink); outline-offset: -2px; }
+.strip .l-eth { --c: #6B7780; } .strip .l-ip { --c: #3D7EA6; } .strip .l-tr { --c: var(--c-tcp); } .strip .l-app { --c: var(--c-tls); }
+.strip-scale { display: flex; justify-content: space-between; font: 11px var(--f-mono); color: var(--ink-3); margin-top: -6px; }
+.layer-card h4 { margin: 0; font-size: 14px; }
+.layer-card p { color: var(--ink-2); font-size: 13px; }
+.fields { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 13px; margin-top: 6px; }
+.fields dt { color: var(--ink-3); } .fields dd { margin: 0; font: 12.5px var(--f-mono); overflow-wrap: anywhere; }
+.fields dd small { display: block; font-family: var(--f-body); color: var(--ink-2); font-size: 12px; }
+.warnbox { padding: 10px 12px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-size: 13px; }
+.ins-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rawtoggle summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.raw { font: 11.5px/1.6 var(--f-mono); color: var(--ink-2); white-space: pre; overflow-x: auto; margin-top: 8px; }
+
+/* LIBRARY ---------------------------------------------------------- */
+.lib-top { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.lib-top h2 { font-size: 26px; }
+.lib-top .right { margin-left: auto; display: flex; gap: 8px; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.cap { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; position: relative; }
+.cap:hover { border-color: var(--ink-3); }
+.cap.picked { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cap .pick { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 12px; color: var(--accent-ink); }
+.cap.picked .pick { background: var(--accent); border-color: var(--accent); }
+.cap h3 { font-size: 16px; padding-right: 28px; }
+.cap .sub { font: 12px var(--f-mono); color: var(--ink-3); }
+.mini { height: 34px; display: flex; align-items: flex-end; gap: 2px; }
+.mini i { flex: 1; border-radius: 1px; background: var(--accent); opacity: .7; }
+.topnames { display: flex; flex-wrap: wrap; gap: 4px; }
+.topnames span { font: 11.5px var(--f-mono); background: var(--surface-2); padding: 1px 7px; border-radius: 5px; color: var(--ink-2); }
+.cap .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.compare { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.cmp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cmp-col { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.cmp-col h4 { margin: 0; font-size: 14px; }
+.delta { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--line); }
+.delta:first-of-type { border-top: 0; }
+.delta .n { font-family: var(--f-mono); }
+.plus { color: var(--good); } .minus { color: var(--rec); }
+
+/* SUMMARY (interpretation) ------------------------------------------ */
+.sum { display: flex; flex-direction: column; }
+.verdict { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.asked { font-size: 12.5px; color: var(--ink-3); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.asked b { color: var(--ink-2); font-weight: 600; }
+.asked button { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 12.5px; text-decoration: underline; text-underline-offset: 2px; }
+.verdict h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.005em; }
+.verdict p { color: var(--ink-2); max-width: 70ch; }
+.tally { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.s-bad { color: var(--rec); background: var(--rec-soft); } .s-warn { color: var(--warn); background: var(--warn-soft); }
+.s-good { color: var(--good); background: var(--good-soft); } .s-noise { color: var(--ink-2); background: var(--surface-2); }
+.finding { display: grid; grid-template-columns: 4px minmax(0, 1fr); gap: 0 16px; padding: 16px 22px 18px 16px; border-bottom: 1px solid var(--line); }
+.finding .sev { border-radius: 2px; background: var(--sc); }
+.finding.bad { --sc: var(--rec); } .finding.warn { --sc: var(--warn); } .finding.good { --sc: var(--good); }
+.f-head { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; }
+.f-head h3 { font-size: 17px; }
+.f-rows { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px 18px; margin: 12px 0 0; font-size: 13.5px; }
+.f-rows dt { color: var(--ink-3); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; padding-top: 2px; }
+.f-rows dd { margin: 0; min-width: 0; }
+.f-rows ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.gauge { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; max-width: 440px; }
+.g-wrap { position: relative; padding-block: 4px; }
+.g-bar { height: 10px; border-radius: 5px; overflow: hidden; display: flex; gap: 2px; }
+.g-bar span { height: 100%; }
+.g-mark { position: absolute; top: 0; width: 4px; height: 18px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); }
+.g-scale { display: flex; justify-content: space-between; gap: 8px; font: 11px var(--f-mono); color: var(--ink-3); }
+.f-foot { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.how { font-size: 12.5px; color: var(--ink-3); }
+.how code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; color: var(--ink-2); font-size: 12px; overflow-wrap: anywhere; }
+.noise { padding: 14px 22px 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.noise h3 { font-size: 15px; }
+.nz { display: grid; grid-template-columns: 4px minmax(0, 1fr); gap: 0 12px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.nz:hover b { text-decoration: underline; }
+.nz .stripe { border-radius: 2px; background: var(--c); }
+.nz b { color: var(--ink); font-weight: 600; }
+.limits { padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+.limits h3 { font-size: 15px; }
+.limits ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; display: flex; flex-direction: column; gap: 4px; max-width: 75ch; }
+.checks { position: sticky; top: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.checks h3 { font-size: 17px; }
+.ck { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; font-size: 13px; padding: 8px 0; border-top: 1px solid var(--line); }
+.ck .m { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.ck small { display: block; color: var(--ink-3); font-size: 12px; }
+.ck .r { font: 12px var(--f-mono); color: var(--ink-2); white-space: nowrap; padding-top: 2px; }
+.checks details { font-size: 12.5px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.checks summary { cursor: pointer; font-weight: 600; }
+.checks details p { margin-top: 6px; }
+.cap .verd { font-size: 13px; color: var(--ink-2); }
+.cap .tally .pill { font-size: 11px; padding: 2px 8px; }
+.meaning { padding: 12px 14px; border-radius: 8px; background: var(--accent-soft); font-size: 13.5px; }
+.meaning b { color: var(--accent); }
+
+/* GUIDE (interpretation inline) ------------------------------------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.s-bad { color: var(--rec); background: var(--rec-soft); } .s-warn { color: var(--warn); background: var(--warn-soft); }
+.s-ok { color: var(--good); background: var(--good-soft); } .s-noise { color: var(--ink-2); background: var(--surface-2); }
+.guidebar { padding: 14px 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.g-ico { grid-row: 1 / 4; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.g-asked { font-size: 12.5px; color: var(--ink-3); }
+.g-asked b { color: var(--ink-2); font-weight: 600; }
+.guidebar h2 { font-size: 18px; line-height: 1.35; }
+.guidebar p { color: var(--ink-2); font-size: 13.5px; max-width: 80ch; }
+.g-tools { grid-row: 1 / 3; grid-column: 3; display: flex; align-items: center; gap: 8px; }
+.switch { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 10px 4px 4px; cursor: pointer; font-size: 12.5px; font-weight: 500; }
+.switch .k { width: 30px; height: 18px; border-radius: 9px; background: var(--line); position: relative; }
+.switch .k::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: left .15s; }
+.switch[aria-pressed="true"] .k { background: var(--accent); }
+.switch[aria-pressed="true"] .k::after { left: 14px; }
+@media (prefers-reduced-motion: reduce) { .switch .k::after { transition: none; } }
+.filters { grid-column: 2 / 4; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.filters button { border: 1px solid transparent; cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: currentColor; }
+.filters .all { color: var(--ink); background: var(--surface-2); }
+.tl-box { position: relative; padding-top: 26px; }
+.pin { position: absolute; top: 0; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; border: 0; background: none; padding: 0; cursor: pointer; }
+.pin .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--f-body); color: #fff; background: var(--pc); box-shadow: 0 0 0 2px var(--surface); }
+.pin .stem { flex: 1; width: 2px; background: var(--pc); opacity: .6; }
+.pin .tip { position: absolute; top: 1px; left: 16px; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--pc); background: var(--surface); padding: 0 6px; border-radius: 4px; }
+.pin.left .tip { left: auto; right: 16px; }
+.pin.bad { --pc: var(--rec); } .pin.warn { --pc: var(--warn); }
+.ev .vline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 3px; }
+.coach { margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: var(--surface-2); display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 14px; font-size: 13px; cursor: default; }
+.coach dt { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--ink-3); padding-top: 2px; }
+.coach dd { margin: 0; min-width: 0; }
+.coach ul { margin: 0; padding-left: 18px; }
+.coach .how code { font-size: 12px; background: var(--surface); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+.okline { margin-top: 4px; font-size: 12.5px; color: var(--good); }
+.mini-g { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 11px var(--f-mono); color: var(--ink-3); }
+.mini-g .bar { position: relative; flex: 0 1 200px; height: 8px; border-radius: 4px; display: flex; gap: 2px; overflow: visible; }
+.mini-g .bar span { height: 100%; }
+.mini-g .bar span:first-child { border-radius: 4px 0 0 4px; } .mini-g .bar span:nth-child(3) { border-radius: 0 4px 4px 0; }
+.mini-g .bar b { position: absolute; top: -4px; width: 4px; height: 16px; border-radius: 2px; background: var(--ink); transform: translateX(-2px); }
+.nzgroup { padding: 12px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.nzgroup > button { border: 0; background: none; padding: 0; cursor: pointer; display: flex; gap: 10px; align-items: center; text-align: left; flex-wrap: wrap; }
+.nzgroup > button b { font-weight: 600; }
+.nzgroup > button span.muted { font-size: 13px; }
+.nzgroup .ev { border-top: 1px solid var(--line); padding-left: 0; padding-right: 0; background: none; }
+.hidenotes .coach, .hidenotes .okline { display: none; }
+.worry { padding: 12px 14px; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.worry b { font-size: 14px; }
+.worry.bad { background: var(--rec-soft); } .worry.bad b { color: var(--rec); }
+.worry.warn { background: var(--warn-soft); } .worry.warn b { color: var(--warn); }
+.worry.ok { background: var(--good-soft); } .worry.ok b { color: var(--good); }
+.worry.noise { background: var(--surface-2); }
+.term { border: 0; background: none; padding: 0; font: inherit; color: inherit; border-bottom: 1.5px dotted var(--accent); cursor: help; position: relative; display: inline; }
+.term:hover::after, .term:focus-visible::after { content: attr(data-def); position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: max-content; max-width: min(250px, 70vw); background: var(--ink); color: var(--surface); font: 400 12px/1.45 var(--f-body); letter-spacing: 0; text-transform: none; padding: 8px 10px; border-radius: 8px; white-space: normal; text-align: left; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.inspector { overflow: visible; }
+.g-legend { font-size: 12px; color: var(--ink-3); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 1150px) { .work { grid-template-columns: 1fr; } .inspector, .checks { position: static; } .listen { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail { position: sticky; top: 0; z-index: 10; height: auto; flex-direction: row; justify-content: space-around; padding: 6px max(8px, env(safe-area-inset-right, 0px)) 6px max(8px, env(safe-area-inset-left, 0px)); padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
+  .logo { display: none; } .rail .spacer { display: none; }
+  .sentence-card { padding: 20px 18px; }
+  .ev { grid-template-columns: 4px minmax(0, 1fr); }
+  .ev time, .ev .meta { display: none; }
+  .cmp-cols { grid-template-columns: 1fr; }
+  .f-rows { grid-template-columns: 1fr; gap: 2px; }
+  .f-rows dd { margin-bottom: 8px; }
+  .verdict, .noise, .limits { padding-left: 16px; padding-right: 16px; }
+}
+/* AUDIT (combination) ------------------------------------------------ */
+.s-low { color: var(--c-dns); background: color-mix(in srgb, var(--c-dns) 14%, var(--surface)); }
+.s-ok { color: var(--good); background: var(--good-soft); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.permit { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; cursor: pointer; }
+.permit input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
+.see { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 10px; font-size: 13px; align-items: start; }
+.see .m { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.done { display: inline-flex; font: 600 12px var(--f-mono); color: var(--good); background: var(--good-soft); padding: 3px 10px; border-radius: 999px; align-self: flex-start; }
+.beats { position: relative; height: 16px; border-top: 1px solid var(--line); }
+.beats i { position: absolute; bottom: 0; width: 3px; height: 10px; margin-left: -1px; border-radius: 1px; background: var(--warn); }
+.beats-l { font-size: 12px; color: var(--ink-2); border: 0; background: none; padding: 0; text-align: left; cursor: pointer; align-self: flex-start; }
+.beats-l:hover { text-decoration: underline; }
+.pin .dot { color: var(--surface); }
+.first { list-style: none; counter-reset: f; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.first li { counter-increment: f; display: grid; grid-template-columns: 26px minmax(0,1fr) auto; gap: 4px 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.first li::before { content: counter(f); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 13px var(--f-mono); background: var(--ink); color: var(--surface); }
+.first b { font-weight: 600; }
+.first span { color: var(--ink-2); font-size: 13px; display: block; }
+.sec-h { padding: 18px 22px 10px; }
+.sec-h h3 { font-size: 17px; }
+.sec-h p { color: var(--ink-2); font-size: 13px; max-width: 70ch; }
+details.fd { border-top: 1px solid var(--line); }
+.fd > summary { list-style: none; cursor: pointer; padding: 13px 22px; display: grid; grid-template-columns: 104px minmax(0,1fr) auto 14px; gap: 4px 12px; align-items: center; }
+.fd > summary::-webkit-details-marker { display: none; }
+.fd > summary::after { content: "▾"; color: var(--ink-3); }
+.fd[open] > summary::after { content: "▴"; }
+.fd > summary:hover { background: var(--surface-2); }
+.fd > summary .pill { justify-self: start; }
+.fd > summary h4 { margin: 0; font: 600 15.5px/1.35 var(--f-display); }
+.fd > summary .who { font: 12px var(--f-mono); color: var(--ink-3); }
+.fd .body { padding: 2px 22px 18px; }
+.fd .f-rows { margin-top: 4px; }
+.callrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 10px 12px; background: var(--surface-2); border-radius: 8px; font-size: 13px; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; padding: 5px 11px; cursor: pointer; font-size: 12.5px; font-weight: 500; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.status { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.status.set { color: var(--accent); font-weight: 600; }
+.copy { border: 1px solid var(--line); background: var(--surface-2); border-radius: 6px; padding: 3px 8px; cursor: pointer; font: 12px var(--f-mono); color: var(--ink-2); text-align: left; overflow-wrap: anywhere; }
+.copy:hover { border-color: var(--accent); }
+.copy::after { content: "  copy"; color: var(--accent); font-family: var(--f-body); font-weight: 600; white-space: pre; }
+.copy.copied::after { content: "  copied"; }
+.coach .copy { background: var(--surface); }
+.ign td { font: 13px/1.45 var(--f-body); white-space: normal; vertical-align: top; padding: 10px 12px; color: var(--ink-2); }
+.ign td:first-child { color: var(--ink); font-weight: 600; width: 27%; padding-left: 22px; }
+.ign th { position: static; }
+.ign th:first-child { padding-left: 22px; }
+.ign tbody tr td:first-child { box-shadow: none; }
+.tablewrap { overflow-x: auto; }
+.guide2 { padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.guide2 .filters { margin: 0; }
+.guide2 .switch { margin-left: auto; }
+.devchip { border: 1px solid var(--accent); color: var(--accent); background: var(--accent-soft); border-radius: 999px; font-size: 12px; font-weight: 600; padding: 3px 10px; cursor: pointer; }
+.ev .vline { margin-bottom: 4px; }
+.read .full { display: block; font: 12.5px/1.6 var(--f-mono); background: var(--surface-2); border-radius: 8px; padding: 9px 11px; overflow-wrap: anywhere; margin-bottom: 4px; }
+.read .tk { display: grid; grid-template-columns: minmax(70px, 38%) minmax(0,1fr); gap: 12px; padding: 7px 0; font-size: 13px; }
+.read .tk + .tk { border-top: 1px solid var(--line); }
+.read .tk code { color: var(--accent); font-size: 12.5px; overflow-wrap: anywhere; }
+.read .tk span { color: var(--ink-2); }
+.ask ol { margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+.ask .copy { display: block; margin-top: 4px; }
+.worry.low { background: color-mix(in srgb, var(--c-dns) 14%, var(--surface)); }
+.worry.low b { color: var(--c-dns); }
+td.plain { font: 13px/1.4 var(--f-body); white-space: normal; min-width: 170px; }
+.hidenotes .plain { display: none; }
+#pt td { font-size: 12px; }
+#pt td.inf { font: 12px/1.45 var(--f-mono); min-width: 200px; }
+#pt td.plain { font: 13px/1.4 var(--f-body); }
+tr.dim td { color: var(--ink-3); }
+#devbody td { font-size: 12.5px; }
+#devbody td b { font: 600 13.5px var(--f-body); }
+#devbody td.txt { font: 13px/1.4 var(--f-body); white-space: normal; }
+#devbody tr td:first-child { box-shadow: none; }
+#tipbox { position: fixed; z-index: 50; max-width: 260px; background: var(--ink); color: var(--surface); font: 400 12.5px/1.45 var(--f-body); padding: 8px 10px; border-radius: 8px; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.term:hover::after, .term:focus-visible::after { content: none; }
+.inspector, .checks { max-height: calc(100vh - 32px); overflow: auto; }
+.inspector > * { flex: none; }
+.paper { padding: 34px 40px; max-width: 920px; display: flex; flex-direction: column; gap: 22px; }
+.paper h2 { font-size: 26px; }
+.paper h3 { font-size: 17px; margin-bottom: 6px; }
+.paper td { white-space: normal; font: 13px/1.45 var(--f-body); vertical-align: top; }
+.paper tbody tr { cursor: default; }
+.paper tbody tr td:first-child { box-shadow: none; padding-left: 0; }
+.paper th { position: static; }
+.paper th:first-child { padding-left: 0; }
+.paper .fields { margin: 0; }
+.paper .fields dd { font: 13.5px/1.5 var(--f-body); }
+.paper ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+@media (max-width: 1150px) { .inspector, .checks { max-height: none; } }
+@media (max-width: 720px) {
+  .fd > summary { grid-template-columns: minmax(0,1fr) 14px; }
+  .fd > summary .pill, .fd > summary .status, .fd > summary > div { grid-column: 1; }
+  .fd > summary::after { grid-column: 2; grid-row: 1; }
+  .first li { grid-template-columns: 26px minmax(0,1fr); }
+  .first li .btn { grid-column: 2; justify-self: start; }
+  .guide2 .switch { margin-left: 0; }
+  .paper { padding: 20px 16px; }
+  .rail button { width: 58px; }
+}
+@media print { .rail, .topline, .noprint { display: none !important; } .shell { display: block; } .paper { border: 0; padding: 0; } }
+.pin .tip { left: 24px; background: none; }
+.ev .okline { margin-top: 8px; }
+td .pill { font-family: var(--f-body); }
+.ptable { max-height: 900px; }
+.strip button { opacity: .8; }
+.strip .l-app { color: var(--surface); }
+@media (max-width: 720px) { .pin .tip { display: none; } .lenses { width: 100%; justify-content: space-between; } .lenses button { padding: 6px 8px; font-size: 13px; } }
+/* APP ---------------------------------------------------------------- */
+#s-audit { display: flex; flex-direction: column; gap: 14px; }
+.rail button:disabled { opacity: .4; cursor: default; }
+.errbox { padding: 12px 14px; border-radius: 8px; background: var(--rec-soft); color: var(--rec); font-size: 14px; overflow-wrap: anywhere; }
+.drop.big { padding: 34px 16px; background: var(--bg); }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.pathrow { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.pathrow > div { display: flex; gap: 8px; }
+.pathrow input { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 13px var(--f-mono); color: var(--ink); }
+.bar { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 5px; transition: width .4s; }
+.pill.s-none { color: var(--ink-3); background: none; padding-left: 0; }
+.beatlabels { display: flex; flex-direction: column; gap: 2px; }
+.asked select { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 4px 8px; font-weight: 600; color: var(--ink); max-width: 100%; }
+.nofind { padding: 6px 22px 20px; color: var(--ink-2); }
+.tablenote { font-size: 12.5px; padding: 10px; }
+.pager { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 12px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
+#lens-packets .ptable { border-radius: var(--r) var(--r) 0 0; }
+.tree { margin-top: 8px; font: 11.5px/1.6 var(--f-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.tree div { padding: 1px 0; }
+.ins-sec details > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.node small { overflow-wrap: anywhere; }
+.strip button { color: #fff; }
+td .muted { font-size: 11.5px; }
+.map { overflow-x: auto; }
+.map svg { min-width: 620px; }
+@media (max-width: 1150px) { .inspector { order: -1; } }
+
+/* RECORDING ------------------------------------------------------- */
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.sentence { line-height: 1.4; }
+.choices { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice.dim { opacity: .62; }
+.meter.flat i { background: var(--ink-3); opacity: .5; }
+.linkish { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 13px; text-align: left; align-self: flex-start; }
+.custom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.custom input[type="number"], .custom select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); }
+.custom input[type="number"] { width: 84px; }
+.opt { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+.savebox { margin-left: 28px; display: flex; flex-direction: column; gap: 8px; }
+.savebox label { font-size: 12.5px; color: var(--ink-2); }
+.pathline { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
+.pathline input { flex: 1 1 240px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 12.5px var(--f-mono); color: var(--ink); }
+.filename { font: 12px var(--f-mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.filename b { color: var(--ink-2); font-weight: 500; }
+.ifnote { font-size: 13px; color: var(--ink-2); }
+.drop .pathrow { width: 100%; text-align: left; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.danger { color: var(--rec); }
+.btn.danger:hover { border-color: var(--rec); }
+.s-ok { background: var(--good-soft); color: var(--good); } .s-warn { background: var(--warn-soft); color: var(--warn); } .s-no { background: var(--surface-2); color: var(--ink-3); }
+.rec-head { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.rec-head .what { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rec-head h2 { font-size: 22px; overflow-wrap: anywhere; }
+.rec-head .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rec-head .recpill { align-self: flex-start; }
+.recpill.stopped { color: var(--good); background: var(--good-soft); }
+.recpill.stopped i { animation: none; background: var(--good); }
+.reccard { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.clock { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.clock b { font: 500 44px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
+.clock span { color: var(--ink-3); font: 500 16px var(--f-mono); }
+.clock .left { margin-left: auto; font-size: 13px; }
+.bar.rec i { background: var(--rec); }
+.bar.ok i { background: var(--good); }
+.lfigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.lfig { padding: 12px 14px; border-radius: 8px; background: var(--surface-2); }
+.lfig b { display: block; font: 500 22px var(--f-mono); font-variant-numeric: tabular-nums; }
+.lfig span { font-size: 12px; color: var(--ink-3); }
+.spark-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; gap: 10px; flex-wrap: wrap; }
+.spark { width: 100%; height: 70px; display: block; }
+.spark rect { fill: var(--accent); }
+.spark rect.now { fill: var(--rec); }
+.spark-axis { display: flex; justify-content: space-between; font: 11px var(--f-mono); color: var(--ink-3); }
+.where { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
+.where .mono { font-size: 12px; overflow-wrap: anywhere; }
+.alert, .saved { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 4px 12px; padding: 14px 16px; border-radius: var(--r); }
+.alert { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
+.saved { background: var(--good-soft); }
+.alert .ic, .saved .ic { width: 28px; height: 28px; border-radius: 50%; color: var(--surface); display: grid; place-items: center; font-weight: 700; }
+.alert .ic { background: var(--warn); } .saved .ic { background: var(--good); }
+.alert h3 { font-size: 16px; }
+.alert ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+.alert .acts, .saved .acts { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.wait ol { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; }
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 22px 24px; max-width: 420px; width: calc(100% - 32px); }
+dialog::backdrop { background: rgba(10, 15, 17, .45); }
+dialog h3 { font-size: 18px; margin-bottom: 6px; }
+dialog .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 13px; max-width: calc(100% - 32px); z-index: 50; }
+@media (max-width: 720px) { .sentence-card, .reccard { padding: 20px 18px; } .savebox { margin-left: 0; } .clock b { font-size: 34px; } }
+
+/* HTO: a packet that only the search HTO finds, and the hidden screen behind its Pray button */
+.sacred { --c: var(--sacred); }
+tbody tr.sacred.sel { background: var(--sacred-soft); }
+.pill.s-sacred { color: var(--sacred); background: var(--sacred-soft); }
+.worry.sacred { background: var(--sacred-soft); } .worry.sacred b { color: var(--sacred); }
+.strip .l-sacred { --c: var(--sacred); }
+.ck .m.sacred { color: var(--sacred); background: var(--sacred-soft); }
+.ck em { font-style: italic; }
+.btn.pray { background: var(--sacred); border-color: var(--sacred); color: var(--sacred-ink); font-weight: 600; padding: 9px 18px; }
+.btn.pray:hover { filter: brightness(1.08); }
+#hto { position: fixed; inset: 0; z-index: 1000; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; outline: none; cursor: default; }
+#hto[hidden] { display: none; }
+#hto pre { margin: 0; font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace; line-height: 1; white-space: pre; user-select: none; }
+#hto .small { color: #B4B4B4; font: 15px/1.7 var(--f-body); text-align: center; }
+#hto .small .hint { color: #6A6A6A; }
+#probe { position: fixed; left: 0; top: 0; visibility: hidden; pointer-events: none; white-space: pre; line-height: 1; font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Main">
+    <div class="logo" aria-hidden="true"><svg width="34" height="34" viewBox="340 121 765 765"><path fill="currentColor" d="M577 322L640 322L457 510C540 455 680 425 790 478C730 452 600 450 500 515C430 560 375 635 352 707C440 650 560 610 655 614L597 765C720 710 830 660 865 610C895 565 885 520 880 480C875 430 930 402 1000 398C1040 396 1075 400 1093 407C1060 370 1010 330 912 310C870 270 790 240 735 242C670 245 610 280 577 322Z"/></svg></div>
+    <button type="button" data-screen="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>Listen<span class="live-dot" id="raildot" hidden></span></button>
+    <button type="button" data-screen="audit" id="rail-audit" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>Audit</button>
+    <span class="spacer"></span>
+    <button type="button" class="theme" id="theme-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span id="theme-lbl">Auto</span></button>
+  </nav>
+
+  <main class="main">
+    <div class="topline"><h1>{{APP}}</h1><span class="tagline">Odin had a raven for memory. Now your network does too.</span><span class="badge" id="ver">looking for Wireshark</span><span class="badge">nothing leaves this computer</span></div>
+    <div class="errbox" id="err" role="alert" hidden></div>
+
+    <section id="s-open" class="listen">
+      <div class="col">
+        <div class="card sentence-card" id="openbox">
+          <p class="sentence">Audit the network on <button class="slot" type="button" data-slot="if">…</button> from <button class="slot" type="button" data-slot="from"></button> for <button class="slot" type="button" data-slot="time"></button>.</p>
+          <div class="choices" id="choices" hidden></div>
+          <div class="opt">
+            <label class="permit"><input type="checkbox" id="save"><span><b>Save the capture</b><br><span class="soft">Keep the file to open it again or in Wireshark. If you do not save it, it is deleted when you close the app.</span></span></label>
+            <div class="savebox" id="savebox" hidden>
+              <label for="folder">Folder</label>
+              <div class="pathline"><input id="folder" spellcheck="false" autocomplete="off"><button class="btn" type="button" id="browse">Browse…</button></div>
+              <p class="filename">File name: <b id="fname"></b></p>
+            </div>
+            <label class="permit"><input type="checkbox" id="permit"><span><b>I own this network or have written permission to audit it.</b><br><span class="soft">Captures can contain other people's data. This confirmation and its date are kept with the audit.</span></span></label>
+          </div>
+          <div class="go-row"><button class="btn rec big" type="button" id="start" disabled title="Confirm your permission first"><span class="d"></span>Start the audit</button><span class="under" id="under"></span></div>
+        </div>
+        <div class="card sentence-card" id="jobbox" hidden>
+          <div><h2 id="jobname" style="font-size:20px;overflow-wrap:anywhere"></h2><p class="soft" id="jobstage" role="status"></p></div>
+          <div class="bar" role="progressbar" aria-label="Analysis progress" aria-valuemin="0" aria-valuemax="100" id="bar"><i></i></div>
+          <p class="soft" id="jobnote" style="font-size:13px"></p>
+          <button class="btn" type="button" id="cancel" style="align-self:flex-start">Cancel</button>
+        </div>
+      </div>
+      <aside class="aside">
+        <div class="card"><h3>What you will see from here</h3><p class="soft" style="font-size:13px" id="seeintro"></p><div id="seelist" style="display:flex;flex-direction:column;gap:8px"></div></div>
+        <div class="drop" id="drop"><b>Have a capture file?</b><span style="font-size:13px">Drop a .pcap or .pcapng here, from Wireshark, a lab or a colleague. It gets the same audit.</span><button class="btn small" type="button" id="choose">Choose a file</button><input type="file" id="file" accept=".pcap,.pcapng,.cap,.gz,.ntar,.dmp" hidden>
+          <form class="pathrow" id="pathform"><label for="path">For large files, paste the path. It opens without a copy.</label><div><input id="path" placeholder="C:\captures\office.pcapng" autocomplete="off" spellcheck="false"><button class="btn small" type="submit">Open</button></div></form></div>
+        <p class="note">Open only captures of networks you own or have permission to audit. They can contain other people's data.</p>
+      </aside>
+    </section>
+
+    <section id="s-rec" hidden style="display:flex;flex-direction:column;gap:16px">
+      <div class="rec-head">
+        <div class="what"><span class="recpill" id="livetag"><i></i><span id="livetxt">RECORDING</span></span><h2 id="rectitle"></h2></div>
+        <div class="right" id="recbtns"></div>
+      </div>
+      <div class="alert" id="quiet" hidden role="alert">
+        <span class="ic">!</span>
+        <div><h3>Nothing has arrived in 10 seconds</h3>
+          <p class="soft" style="font-size:13px">The recording is running, but no packets reach this interface. The most common reasons:</p>
+          <ul><li>The interface is not the one connected to the network. The one with an address and traffic is usually right.</li><li>It is connected, but nobody is using the network at the moment.</li></ul></div>
+        <div class="acts"><button class="btn" type="button" id="keepwait">Keep waiting</button><button class="btn go" type="button" id="another">Stop and choose another</button></div>
+      </div>
+      <div class="saved" id="saved" hidden>
+        <span class="ic">✓</span>
+        <div><b>Saved.</b> <span class="soft">The file is yours: it stays after you close the app.</span><br><span class="mono" style="font-size:12px;overflow-wrap:anywhere" id="savedpath"></span></div>
+        <div class="acts"><button class="btn small" type="button" id="reveal">Show in folder</button><button class="btn small" type="button" data-ws="">Open in Wireshark</button></div>
+      </div>
+      <div class="listen">
+        <div class="card reccard">
+          <div class="clock"><b id="elapsed">0:00</b><span id="total"></span><span class="left" id="lefttime"></span></div>
+          <div class="bar rec" id="recbar" role="progressbar" aria-label="Recording progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          <div class="lfigs">
+            <div class="lfig"><b id="lpk">0</b><span>packets captured</span></div>
+            <div class="lfig"><b id="lmb">0 bytes</b><span>written to disk</span></div>
+            <div class="lfig"><b id="lrate">0</b><span>packets per second now</span></div>
+          </div>
+          <div>
+            <div class="spark-top"><b>Packets per second</b><span class="muted">last minute</span></div>
+            <svg class="spark" id="spark" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Packets per second over the last minute"></svg>
+            <div class="spark-axis"><span>-60 s</span><span>-30 s</span><span>now</span></div>
+          </div>
+          <div class="where" id="where"><span aria-hidden="true">💾</span><span><b id="wherelbl"></b> <span class="mono" id="wherepath"></span><br><span class="muted" id="wherestop"></span></span></div>
+        </div>
+        <aside class="aside">
+          <div class="card wait" id="waitcard"><h3>While you wait</h3>
+            <ol><li>Use the network as people normally do: open a few sites, send something to the printer. The audit only sees what happens while it records.</li>
+              <li>Nothing is analyzed yet. The findings appear when the recording stops.</li>
+              <li>You can stop early. Ten minutes is enough for most checks, and one minute already shows the basics.</li></ol></div>
+          <div class="card"><h3>This recording</h3><div id="thisrec" style="display:flex;flex-direction:column;gap:8px"></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="s-audit" hidden>
+      <div class="cap-head">
+        <div class="what"><span class="done" id="when"></span><h2 id="capname" style="overflow-wrap:anywhere"></h2></div>
+        <div class="figs" id="figs"></div>
+        <div class="right"><button class="btn" type="button" data-ws="">Open in Wireshark</button></div>
+      </div>
+      <div class="card timeline">
+        <div class="tl-top"><span style="font-size:13px;font-weight:600">When it happened</span>
+          <div class="legend"><span class="tls"><i></i>Encrypted web</span><span class="http"><i></i>Not encrypted</span><span class="dns"><i></i>Names (DNS)</span><span class="local"><i></i>Announcements</span><span class="arp"><i></i>ARP</span><span class="tcp"><i></i>Other</span></div></div>
+        <div class="tl-box"><div id="pins"></div><svg class="tl-svg" id="tl" viewBox="0 0 600 96" preserveAspectRatio="none" role="img" aria-label="Packets over time by type"></svg></div>
+        <div id="beats"></div>
+        <div class="tl-axis" id="axis"></div>
+        <div id="beatlabels" class="beatlabels"></div>
+      </div>
+      <div class="lens-row">
+        <div class="lenses" role="group" aria-label="View" id="lenses"></div>
+        <label class="search" id="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="find" placeholder="Search a device, address or protocol, for example ftp" aria-label="Search" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="card guide2" id="guide2"></div>
+      <div class="work">
+        <div style="min-width:0">
+          <div class="card" id="lens-summary"><div class="sum" id="sum"></div></div>
+          <div class="card" id="lens-story"><div class="story" id="story"></div></div>
+          <div class="card" id="lens-devices"><div class="map" id="map"></div><div class="tablewrap"><table><thead><tr><th>Device</th><th>Address</th><th>Made by</th><th>What it did</th><th>Answers on</th><th>Attention</th></tr></thead><tbody id="devbody"></tbody></table></div><p class="muted tablenote" id="devnote"></p></div>
+          <div class="card" id="lens-packets"><div class="ptable" id="pt"><table><thead><tr><th>No.</th><th>Time</th><th>From, to</th><th>Protocol</th><th>What Wireshark shows</th><th class="plain">In plain words</th><th>Attention</th></tr></thead><tbody id="ptbody"></tbody></table></div><div class="pager" id="pager"></div></div>
+        </div>
+        <aside class="card inspector" id="inspector" aria-label="Packet translator"></aside>
+        <aside class="card checks" id="checks" aria-label="What we checked"></aside>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="tipbox" role="tooltip" hidden></div>
+<dialog id="dlg">
+  <h3>Discard this capture?</h3>
+  <p class="soft">The recording stops and its <b id="dlgn">0</b> packets are deleted, even from the save folder. Nothing gets analyzed.</p>
+  <div class="acts"><button class="btn" type="button" id="dlgno">Keep recording</button><button class="btn rec" type="button" id="dlgyes">Discard</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="hto" hidden tabindex="-1" role="dialog" aria-label="Deus est machina. Hail the Omnissiah! Press Enter to return."></div>
+<span id="probe" aria-hidden="true"></span>
+<script nonce="{{NONCE}}">
+"use strict";
+/* ---------- Helpers ---------- */
+const TOKEN = "{{TOKEN}}";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const V = { bad: "Act now", warn: "Investigate", low: "Improve", ok: "Good sign", noise: "Ignore", sacred: "Sacred" };
+const GLOSS = { "ARP spoofing": "Lying about who owns an address so that traffic is sent to you.", "ARP": "How devices find the hardware address behind an IP address. It trusts every answer.", "DHCP": "The service that gives each device its address when it joins.", "DNS": "The Internet's phone book: turns names into addresses.", "LLMNR": "Windows asking the whole local network for a name when DNS fails.", "mDNS": "How devices nearby announce themselves by name.", "FTP": "An old way to move files, with no encryption.", "Telnet": "An old way to control a computer from far away, with no encryption.", "SYN": "The first packet of a TCP connection: can we talk?", "RST": "Reset: closes a connection immediately.", "TLS": "The encryption behind https://.", "beacon": "A short, regular message from an infected device to whoever controls it.", "hardware addresses": "Also called MAC addresses. Numbers that identify network cards.", "hardware address": "Also called MAC address. A number that identifies the network card.", "ports": "Numbered doors on a computer. Each service listens on one.", "Dynamic ARP Inspection": "A switch feature that blocks false ARP answers.", "DHCP snooping": "A switch feature that blocks false DHCP servers.", "SFTP": "File transfer with encryption.", "SSH": "Encrypted remote control. The safe replacement for Telnet.", "VPN": "An encrypted tunnel through another network." };
+const GRX = new RegExp("\\b(" + Object.keys(GLOSS).sort((a, b) => b.length - a.length).join("|") + ")\\b", "g");
+const gl = (t) => String(t).split(GRX).map((x) => (Object.hasOwn(GLOSS, x) ? '<button type="button" class="term" data-def="' + esc(GLOSS[x]) + '">' + esc(x) + "</button>" : esc(x))).join("");
+const pill = (v) => (V[v] ? '<span class="pill s-' + v + '"><i></i>' + V[v] + "</span>" : '<span class="pill s-none">Normal</span>');
+const copyBtn = (t) => '<button type="button" class="copy" data-copy="' + esc(t) + '">' + esc(t) + "</button>";
+const checksHTML = (f) => "<ol>" + f.check.map((c) => "<li>" + esc(c[0]) + copyBtn(c[1]) + "</li>").join("") + "</ol>";
+const clock = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, p = (x) => String(x).padStart(2, "0"); return (h ? h + ":" + p(m) : m) + ":" + p(s % 60); };
+const size = (b) => { let u = 0; while (b >= 1000 && u < 4) { b /= 1000; u++; } return (u && b < 100 ? b.toFixed(1) : Math.round(b)) + " " + ["bytes", "KB", "MB", "GB", "TB"][u]; };
+const nf = (n) => Number(n).toLocaleString("en-US");
+const isMac = (x) => /^([0-9a-f]{2}:){5}/i.test(x);
+
+async function api(path, opt) {
+  let r;
+  try { r = await fetch("/api/" + path, Object.assign({}, opt, { headers: { "X-Token": TOKEN } })); } catch (e) { throw new Error("The app is not answering. Check that it is still running in the terminal, then reload this page."); }
+  const j = await r.json().catch(() => ({ error: "The app gave an answer that could not be read." }));
+  if (!r.ok) throw new Error(j.error || "It could not be done.");
+  return j;
+}
+const post = (path, body) => api(path, { method: "POST", body: body instanceof Blob ? body : JSON.stringify(body || {}) });
+function oops(e) { $("#err").textContent = e ? e.message || String(e) : ""; $("#err").hidden = !e; if (e) window.scrollTo(0, 0); }
+
+/* ---------- State ---------- */
+let A = null, DEV = {}, call = {}, open = new Set(), asked = 0, filt = "all", notes = true, nzOpen = false, dev = "", q = "", lens = "summary";
+let selEv = 0, mates = [], matesTotal = 0, at = 0, pkt = null, layer = 0, seq = 0, page = 0, pageSeq = 0;
+const PAGE = 100;
+const CALLS = { "": "Not reviewed", yes: "Confirmed", no: "Explained, not a problem" };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const nameOf = (ip) => (DEV[ip] ? DEV[ip].name || DEV[ip].maker : "");
+
+/* ---------- Theme and screens ---------- */
+const THEMES = ["auto", "light", "dark"];
+let theme = store.get("sgs-theme"); if (!THEMES.includes(theme)) theme = "auto";
+function applyTheme() { if (theme === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", theme); $("#theme-lbl").textContent = theme[0].toUpperCase() + theme.slice(1); }
+applyTheme();
+$("#theme-btn").addEventListener("click", () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; applyTheme(); store.set("sgs-theme", theme); });
+function show(n) {
+  if (n === "open" && liveOn) n = "rec";               // while recording, Listen shows the recording
+  ["open", "rec", "audit"].forEach((x) => { $("#s-" + x).hidden = x !== n; });
+  $$(".rail [data-screen]").forEach((b) => b.setAttribute("aria-current", String(b.dataset.screen === (n === "rec" ? "open" : n))));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Opening a file ---------- */
+const OKFILE = /\.(pcap|pcapng|cap|ntar|dmp)(\.gz)?$/i;
+function working(on) { $("#jobbox").hidden = !on; $("#openbox").hidden = on; }
+function progress(name, stage, part, note) {
+  $("#jobname").textContent = name; $("#jobstage").textContent = stage; $("#jobnote").textContent = note || "";
+  $("#bar i").style.width = (part * 100).toFixed(1) + "%"; $("#bar").setAttribute("aria-valuenow", Math.round(part * 100));
+}
+let upload = null;
+function sendFile(f) {
+  if (!f) return;
+  if (!OKFILE.test(f.name)) return oops("That is not a capture file. Use a .pcap or .pcapng file.");
+  if (!f.size) return oops("The file is empty.");
+  oops(); working(true); progress(f.name, "Copying the file to the app", 0);
+  const x = upload = new XMLHttpRequest();
+  x.open("POST", "/api/upload?name=" + encodeURIComponent(f.name)); x.setRequestHeader("X-Token", TOKEN);
+  x.upload.onprogress = (e) => { if (e.total) progress(f.name, "Copying the file to the app", e.loaded / e.total); };
+  x.onload = () => { upload = null; if (x.status === 200) return watch(); let m; try { m = JSON.parse(x.responseText).error; } catch (e) {} working(false); oops(m || "The file could not be opened."); };
+  x.onerror = () => { upload = null; working(false); oops("The file could not be copied. Try pasting its path instead."); };
+  x.onabort = () => { upload = null; working(false); };
+  x.send(f);
+}
+async function watch() {
+  working(true); show("open");
+  for (;;) {
+    let j;
+    try { j = (await api("status")).job; } catch (e) { working(false); return oops(e); }
+    if (!j) return working(false);
+    if (j.error) { working(false); return j.error === "Cancelled." ? undefined : oops(j.error); }
+    if (j.ready) return load();
+    const big = j.total > 3e6 ? " This is a very large capture. For an audit, 10 minutes of traffic is usually enough." : "";
+    const left = j.left == null ? "" : j.left < 5 ? "Almost ready." : j.left < 90 ? "About " + Math.ceil(j.left / 5) * 5 + " seconds left." : "About " + Math.ceil(j.left / 60) + " minutes left.";
+    progress(j.name, j.stage + (j.done && j.total ? ": " + nf(j.done) + " of " + nf(j.total) : ""), j.total ? Math.min(1, j.done / j.total) : 0, left + big);
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
+$("#choose").addEventListener("click", () => $("#file").click());
+$("#file").addEventListener("change", (e) => { sendFile(e.target.files[0]); e.target.value = ""; });
+$("#pathform").addEventListener("submit", async (e) => { e.preventDefault(); oops(); try { await post("open-path", { path: $("#path").value }); watch(); } catch (x) { oops(x); } });
+$("#cancel").addEventListener("click", async () => { if (upload) return upload.abort(); try { await post("cancel"); } catch (x) { oops(x); } working(false); });
+["dragover", "dragleave", "drop"].forEach((n) => document.addEventListener(n, (e) => {
+  if (!e.dataTransfer || ![...e.dataTransfer.types].includes("Files")) return;
+  e.preventDefault(); $("#drop").classList.toggle("over", n === "dragover");
+  if (n === "drop" && $("#jobbox").hidden) { if (liveOn) return toast("A recording is running. Stop it first."); show("open"); sendFile(e.dataTransfer.files[0]); }
+}));
+
+/* ---------- Recording ---------- */
+let liveOn = false, IFS = [], RATE = null, chosen = false, openSlot = null, showAll = false, hist = [], lastPk = null, lastT = 0, quietSeen = false, livePoll = null;
+const LS = { iface: "", from: "normal", time: 600, custom: false, n: 30, unit: "minutes" };
+const TIMES = [[60, "1 minute", "a quick look"], [600, "10 minutes", "enough for most checks"], [3600, "1 hour", "better for slow, regular calls"], [0, "until I stop", "you press Stop"]];
+const FROM = { mirror: ["a mirror port", "the switch copies everyone's traffic to you"], normal: ["a normal connection", "like any guest or employee"] };
+const SEE = [["False routers (ARP)", "Only if they target you or everyone"], ["Who is connected", "Only devices that announce themselves"], ["Passwords other devices send", "Only your own"], ["Scans against other devices", "Only against you"], ["Content of encrypted traffic", null]];
+const LIMIT_TEXT = "500 MB";
+let tt; function toast(t) { $("#toast").textContent = t; $("#toast").hidden = false; clearTimeout(tt); tt = setTimeout(() => { $("#toast").hidden = true; }, 3600); }
+const ifOf = (id) => IFS.find((i) => i.id === id);
+const useful = (i) => !i.loopback && !i.extcap && (i.real.length > 0 || (RATE && RATE[i.id] > 0));
+const secs = () => LS.custom ? Math.round(LS.n * (LS.unit === "hours" ? 3600 : 60)) : LS.time;
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+function timeLabel() { if (!LS.custom) return TIMES.find((t) => t[0] === LS.time)[1]; return plural(LS.n, LS.unit.replace(/s$/, "")); }
+function rateText(i) { if (RATE === null) return "measuring…"; const r = RATE[i.id]; return r == null ? "" : r >= 1 ? "busy now, " + nf(Math.round(r)) + " packets/s" : "quiet now"; }
+function meter(i) { const r = RATE ? RATE[i.id] || 0 : 0, lv = r <= 0 ? 0 : Math.min(8, Math.ceil(Math.log10(r + 1) * 3)); return '<span class="meter' + (lv ? "" : " flat") + '" aria-hidden="true">' + Array.from({ length: 8 }, (_, k) => '<i style="height:' + (k < lv ? 5 + k * 1.3 : 2) + 'px"></i>').join("") + "</span>"; }
+function choice(v, title, small, on, extra) { return '<button type="button" class="choice' + (extra || "") + '" aria-pressed="' + on + '" data-v="' + esc(v) + '"><b>' + esc(title) + "</b><small>" + esc(small) + "</small>"; }
+function pickDefault() {
+  if (chosen && ifOf(LS.iface)) return;
+  const list = IFS.filter(useful).sort((a, b) => ((RATE && RATE[b.id]) || 0) - ((RATE && RATE[a.id]) || 0) || b.real.length - a.real.length);
+  LS.iface = (list[0] || IFS.find((i) => !i.loopback) || IFS[0] || {}).id || "";
+}
+function renderSetup() {
+  const cur = ifOf(LS.iface);
+  $$(".slot").forEach((b) => { const k = b.dataset.slot; b.textContent = k === "if" ? (cur ? cur.name : IFS.length ? "choose" : "…") : k === "from" ? FROM[LS.from][0] : timeLabel(); b.setAttribute("aria-expanded", String(k === openSlot)); });
+  const c = $("#choices"); c.hidden = !openSlot; let h = "";
+  if (openSlot === "if") {
+    const good = IFS.filter(useful), rest = IFS.filter((i) => !useful(i));
+    const row = (l) => '<div class="choice-row">' + l.map((i) => choice(i.id, i.name, [i.real[0] || i.desc || (i.loopback ? "this computer only" : ""), rateText(i)].filter(Boolean).join(" · "), i.id === LS.iface, useful(i) ? "" : " dim") + meter(i) + "</button>").join("") + "</div>";
+    h = IFS.length ? (good.length ? row(good) : '<p class="ifnote">No interface has an address right now. Check that the cable or Wi-Fi is connected.</p>') + (showAll || !good.length ? row(rest) : "") +
+      (rest.length && good.length ? '<button type="button" class="linkish" id="allifs">' + (showAll ? "Show only the useful ones" : "Show all " + IFS.length + " interfaces") + "</button>" : "")
+      : '<p class="ifnote" id="ifmsg">Looking for your network interfaces…</p>';
+  } else if (openSlot === "from") {
+    h = '<div class="choice-row">' + Object.keys(FROM).map((k) => choice(k, FROM[k][0], FROM[k][1], LS.from === k) + "</button>").join("") + "</div>";
+  } else if (openSlot === "time") {
+    h = '<div class="choice-row">' + TIMES.map((t) => choice(t[0], t[1], t[2], !LS.custom && LS.time === t[0]) + "</button>").join("") + "</div>" +
+      '<div class="custom"><label class="permit" style="align-items:center"><input type="checkbox" id="cust"' + (LS.custom ? " checked" : "") + '><span>Other length:</span></label><input type="number" min="1" step="1" id="cn" value="' + LS.n + '" aria-label="How long"><select id="cu" aria-label="Unit"><option' + (LS.unit === "minutes" ? " selected" : "") + ">minutes</option><option" + (LS.unit === "hours" ? " selected" : "") + '>hours</option></select><span class="muted">Any length. It still stops by itself at ' + LIMIT_TEXT + ".</span></div>";
+  }
+  c.innerHTML = h;
+  $$("#choices .choice").forEach((b) => b.addEventListener("click", () => {
+    if (openSlot === "if") { LS.iface = b.dataset.v; chosen = true; } else if (openSlot === "from") LS.from = b.dataset.v; else { LS.time = +b.dataset.v; LS.custom = false; }
+    renderSetup();
+  }));
+  if ($("#allifs")) $("#allifs").addEventListener("click", () => { showAll = !showAll; renderSetup(); });
+  if ($("#cust")) {
+    $("#cust").addEventListener("change", (e) => { LS.custom = e.target.checked; renderSetup(); });
+    $("#cn").addEventListener("input", (e) => { const v = Math.floor(+e.target.value); if (v >= 1) { LS.n = Math.min(v, LS.unit === "hours" ? 720 : 43200); LS.custom = true; $("#cust").checked = true; setupBits(); } });
+    $("#cu").addEventListener("change", (e) => { LS.unit = e.target.value; LS.n = Math.min(LS.n, LS.unit === "hours" ? 720 : 43200); LS.custom = true; renderSetup(); });
+  }
+  setupBits();
+}
+function fileName() { const d = new Date(), p = (x) => String(x).padStart(2, "0"), cur = ifOf(LS.iface); return "audit-" + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes()) + "-" + ((cur ? cur.name : "").replace(/[^A-Za-z0-9]+/g, "").slice(0, 24) || "capture") + ".pcapng"; }
+function setupBits() {
+  $$(".slot").forEach((b) => { if (b.dataset.slot === "time") b.textContent = timeLabel(); });
+  const mir = LS.from === "mirror", s = secs(), cur = ifOf(LS.iface), sep = /\\/.test($("#folder").value) ? "\\" : "/";
+  $("#fname").textContent = fileName();
+  const out = $("#save").checked ? $("#folder").value.replace(/[\\/]+$/, "") + sep + fileName() : "(temporary folder)" + sep + fileName();
+  $("#under").innerHTML = "<b>dumpcap</b> -i " + esc(cur ? cur.name : "?") + (s ? " -a duration:" + s : "") + " -a filesize:500000" + (mir ? "" : " -p") + " -w " + esc(out);
+  $("#seeintro").textContent = mir ? "A mirror port gives the full picture. You turn it on in the switch." : "You only get your own traffic, plus what is sent to everyone. A clean result from here does not mean the network is clean.";
+  $("#seelist").innerHTML = SEE.map((x) => { const k = x[1] === null ? ["no", "–", "Nobody can, from a capture"] : mir ? ["ok", "✓", ""] : ["warn", "~", x[1]]; return '<div class="see"><span class="m s-' + k[0] + '">' + k[1] + "</span><span>" + x[0] + (k[2] ? '<br><span class="muted">' + k[2] + "</span>" : "") + "</span></div>"; }).join("");
+  $("#start").disabled = !$("#permit").checked || !cur;
+  $("#start").title = !$("#permit").checked ? "Confirm your permission first" : !cur ? "Choose an interface first" : "";
+}
+async function loadIfs() {
+  try {
+    const j = await api("interfaces");
+    IFS = j.list; if (!$("#folder").value) $("#folder").value = j.folder;
+    pickDefault(); renderSetup();
+    RATE = await api("activity").catch(() => ({}));
+    pickDefault(); renderSetup();
+  } catch (e) {
+    IFS = []; renderSetup(); $("#start").disabled = true;
+    $("#choices").hidden = false; openSlot = "if"; $("#choices").innerHTML = '<p class="ifnote">' + esc(e.message) + "</p>";
+  }
+}
+$$(".slot").forEach((b) => b.addEventListener("click", () => { openSlot = openSlot === b.dataset.slot ? null : b.dataset.slot; renderSetup(); }));
+$("#save").addEventListener("change", () => { $("#savebox").hidden = !$("#save").checked; setupBits(); });
+$("#folder").addEventListener("input", setupBits);
+$("#permit").addEventListener("change", setupBits);
+$("#browse").addEventListener("click", async () => {
+  const b = $("#browse"); b.disabled = true; toast("The folder window is open. It may be behind this browser.");
+  try { const j = await post("browse", { folder: $("#folder").value }); if (j.folder) { $("#folder").value = j.folder; setupBits(); } } catch (e) { oops(e); }
+  b.disabled = false; $("#toast").hidden = true;
+});
+$("#start").addEventListener("click", async () => {
+  oops(); $("#start").disabled = true;
+  try {
+    await post("live-start", { iface: LS.iface, from: LS.from, secs: secs(), permit: $("#permit").checked, save: $("#save").checked, folder: $("#folder").value });
+    hist = []; lastPk = null; quietSeen = false; liveOn = true; liveWatch();
+  } catch (e) { oops(e); setupBits(); }
+});
+
+function drawSpark(done) {
+  const h = hist.slice(-60), pad = Array(60 - h.length).fill(null).concat(h), max = Math.max(10, ...h);
+  $("#spark").innerHTML = pad.map((v, i) => { if (v == null) return ""; const y = Math.max(1.5, (v / max) * 66); return '<rect x="' + (i * 10 + 1) + '" y="' + (70 - y).toFixed(1) + '" width="8" height="' + y.toFixed(1) + '" rx="1.5"' + (i === 59 && !done ? ' class="now"' : "") + "></rect>"; }).join("");
+}
+function recButtons(html) { $("#recbtns").innerHTML = html; }
+function paintLive(L, J) {
+  const done = !["recording", "stopping"].includes(L.phase);
+  if (!done) {
+    const now = performance.now() / 1000;
+    if (lastPk !== null && now > lastT) hist.push(Math.max(0, (L.packets - lastPk) / (now - lastT)));
+    lastPk = L.packets; lastT = now;
+  }
+  const rate = hist.length ? Math.round(hist[hist.length - 1]) : 0;
+  $("#rectitle").textContent = L.iface + ", from " + (L.mirror ? FROM.mirror[0] : FROM.normal[0]);
+  $("#elapsed").textContent = clock(L.elapsed);
+  $("#total").textContent = done ? "" : L.secs ? "of " + clock(L.secs) : "until you stop";
+  $("#lefttime").textContent = done ? "" : L.secs ? clock(Math.max(0, L.secs - L.elapsed)) + " left" : "safety stop at " + LIMIT_TEXT;
+  const part = done ? 1 : L.secs ? Math.min(1, L.elapsed / L.secs) : Math.min(1, L.bytes / L.limit);
+  $("#recbar i").style.width = (part * 100).toFixed(1) + "%"; $("#recbar").setAttribute("aria-valuenow", Math.round(part * 100));
+  $("#recbar").className = "bar " + (done ? "ok" : "rec");
+  $("#lpk").textContent = nf(L.packets); $("#dlgn").textContent = nf(L.packets);
+  $("#lmb").textContent = size(L.bytes); $("#lrate").textContent = done ? "–" : nf(rate);
+  drawSpark(done);
+  $("#livetag").classList.toggle("stopped", done);
+  $("#livetxt").textContent = L.phase === "stopping" ? "STOPPING" : done ? "FINISHED · " + clock(L.elapsed) : "RECORDING";
+  $("#raildot").hidden = done;
+  $("#quiet").hidden = !(L.quiet && !quietSeen);
+  $("#waitcard").hidden = $("#where").hidden = done;
+  $("#wherelbl").textContent = L.file ? "Being written to" : "Kept in a temporary folder:";
+  $("#wherepath").textContent = L.file || L.name;
+  $("#wherestop").textContent = "It stops by itself " + (L.secs ? "at " + clock(L.secs) + ", or at " + LIMIT_TEXT + ", whichever comes first." : "at " + LIMIT_TEXT + ", if you do not stop it before.");
+  $("#saved").hidden = !(done && L.file); $("#savedpath").textContent = L.file || "";
+  const when = new Date(L.consent);
+  $("#thisrec").innerHTML = [["ok", "✓", "Interface: " + L.iface, L.addr], [L.mirror ? "ok" : "warn", L.mirror ? "✓" : "~", "From " + (L.mirror ? FROM.mirror[0] : FROM.normal[0]), L.mirror ? "Everyone's traffic, if the switch copies it" : "Your traffic, and what is sent to everyone"], ["ok", "✓", "Permission confirmed", isNaN(when) ? "" : when.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })]]
+    .map((x) => '<div class="see"><span class="m s-' + x[0] + '">' + x[1] + "</span><span>" + esc(x[2]) + (x[3] ? '<br><span class="muted">' + esc(x[3]) + "</span>" : "") + "</span></div>").join("");
+  if (!done) {
+    if (!$("#stop")) recButtons('<button class="btn go" type="button" id="stop">Stop and analyze</button><button class="btn danger" type="button" id="discard">Discard</button>');
+    $("#stop").disabled = $("#discard").disabled = L.phase === "stopping";
+  } else if (L.phase === "handed") {
+    const ready = J && J.ready, msg = !J ? "" : J.error ? "" : ready ? "Ready." : J.stage + (J.done && J.total ? ": " + nf(J.done) + " of " + nf(J.total) : "") + "…";
+    recButtons('<span class="muted" style="font-size:13px">' + esc(msg) + '</span><button class="btn go" type="button" id="toaudit"' + (ready ? "" : " disabled") + ">See the audit</button>");
+  }
+}
+async function liveWatch() {
+  clearTimeout(livePoll); show("rec");
+  let s;
+  try { s = await api("status"); } catch (e) { oops(e); livePoll = setTimeout(liveWatch, 2000); return; }
+  const L = s.live;
+  if (!L) { liveOn = false; return show("open"); }
+  liveOn = ["recording", "stopping"].includes(L.phase);
+  if (L.phase === "discarded") { liveOn = false; $("#raildot").hidden = true; show("open"); return toast("The capture was discarded and deleted."); }
+  if (L.phase === "error" || L.phase === "stopped") { liveOn = false; $("#raildot").hidden = true; show("open"); return oops(L.error || "The recording stopped."); }
+  paintLive(L, s.job);
+  if (L.phase === "handed" && s.job && s.job.error) { $("#recbtns").innerHTML = ""; return oops(s.job.error); }
+  if (L.phase === "handed" && s.job && s.job.ready) return;
+  livePoll = setTimeout(liveWatch, 1000);
+}
+document.addEventListener("click", async (ev) => {
+  const id = ev.target.closest("button") && ev.target.closest("button").id;
+  if (id === "stop") { try { $("#stop").disabled = true; await post("live-stop", {}); } catch (e) { oops(e); } }
+  else if (id === "discard") $("#dlg").showModal();
+  else if (id === "toaudit") load();
+});
+$("#dlgno").addEventListener("click", () => $("#dlg").close());
+$("#dlgyes").addEventListener("click", async () => { $("#dlg").close(); try { await post("live-stop", { discard: true }); } catch (e) { oops(e); } });
+$("#keepwait").addEventListener("click", () => { quietSeen = true; $("#quiet").hidden = true; });
+$("#another").addEventListener("click", async () => { try { await post("live-stop", { discard: true }); } catch (e) { oops(e); } openSlot = "if"; showAll = true; renderSetup(); });
+$("#reveal").addEventListener("click", async () => { try { await post("reveal", {}); } catch (e) { oops(e); } });
+
+/* ---------- Loading an audit ---------- */
+const key = () => "sg-calls:" + [A.file.name, A.file.size, A.packets].join(":");
+async function load() {
+  try { A = await api("audit"); } catch (e) { working(false); return oops(e); }
+  DEV = Object.fromEntries(A.devices.map((d) => [d.ip, d]));
+  try { call = JSON.parse(store.get(key())) || {}; } catch (e) { call = {}; }
+  asked = 0; filt = "all"; notes = true; nzOpen = false; dev = ""; q = $("#find").value = ""; page = 0; pkt = null; open = new Set([0]);
+  working(false); oops(); $("#rail-audit").disabled = false;
+  const d = new Date(A.start * 1000);
+  $("#when").textContent = "RECORDED " + d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).toUpperCase();
+  $("#capname").textContent = A.file.name;
+  $("#figs").innerHTML = [[nf(A.device_count), "devices"], [nf(A.packets), "packets"], [size(A.bytes), "data"], [clock(A.secs), "recorded"]].map((x) => '<div class="fig"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>").join("") + '<div class="fig" id="revfig"><b id="reviewed"></b><span>findings reviewed</span></div>';
+  $("#revfig").hidden = !A.finds.length;
+  $("#lenses").innerHTML = [["summary", "Summary", A.finds.length], ["story", "Story", A.events.filter((e) => e.n).length], ["devices", "Devices", A.device_count], ["packets", "Packets", ""]].map((l) => '<button type="button" data-lens="' + l[0] + '">' + l[1] + (l[2] === "" ? "" : " <small>" + nf(l[2]) + "</small>") + "</button>").join("");
+  timeline(); renderSummary(); renderChecks(); renderDevices(); renderGuide(); setLens("summary"); show("audit");
+  const first = A.finds.length ? A.finds[0].ev : A.events.findIndex((e) => e.n);
+  if (first >= 0) pickEv(first); else renderInspector();
+}
+
+/* ---------- Timeline ---------- */
+function timeline() {
+  const keys = ["tls", "tcp", "dns", "local", "http", "arp"], n = A.bars.length, w = 600 / n, sum = (b) => keys.reduce((a, k) => a + (b[k] || 0), 0);
+  const top = Math.max(1, ...A.bars.map(sum));
+  $("#tl").innerHTML = A.bars.map((b, i) => { let y = 96; return keys.map((k) => { if (!b[k]) return ""; const h = b[k] / top * 94; y -= h; return '<rect class="' + k + '" x="' + (i * w + w * 0.1).toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + (w * 0.8).toFixed(2) + '" height="' + h.toFixed(2) + '" fill="var(--c)"/>'; }).join(""); }).join("");
+  const pct = (t) => Math.min(99.5, Math.max(0.5, t / A.span * 100));
+  const used = [];
+  $("#pins").innerHTML = A.events.map((e, i) => [e, i]).filter(([e]) => e.f != null && (e.v === "bad" || e.v === "warn")).sort((a, b) => (a[0].v === "bad" ? 0 : 1) - (b[0].v === "bad" ? 0 : 1)).filter(([e]) => { const x = pct(e.t); if (used.length > 5 || used.some((u) => Math.abs(u - x) < 13)) return false; used.push(x); return true; })
+    .map(([e, i]) => '<button type="button" class="pin ' + e.v + (pct(e.t) > 82 ? " left" : "") + '" style="left:' + pct(e.t).toFixed(2) + '%" data-ev="' + i + '" aria-label="' + esc(e.flag || e.title) + '"><span class="dot">!</span><span class="stem"></span><span class="tip">' + esc(e.flag ? e.flag[0].toUpperCase() + e.flag.slice(1) : e.title) + "</span></button>").join("");
+  $("#beats").innerHTML = A.beats.map((b) => '<div class="beats">' + b.t.map((t) => '<i style="left:' + pct(t).toFixed(2) + '%"></i>').join("") + "</div>").join("");
+  $("#beatlabels").innerHTML = A.beats.map((b) => '<button class="beats-l" type="button" data-ev="' + b.ev + '">Amber ticks: ' + esc(b.label) + "</button>").join("");
+  $("#axis").innerHTML = [0, 1, 2, 3, 4, 5].map((i) => "<span>" + clock(A.span * i / 5) + "</span>").join("");
+}
+
+/* ---------- Summary ---------- */
+function renderSummary() {
+  const a = A.answers[asked];
+  let h = '<div class="verdict"><div class="asked"><label for="ask">You asked</label><select id="ask">' + A.answers.map((x, i) => '<option value="' + i + '"' + (i === asked ? " selected" : "") + ">" + esc(x[0]) + "</option>").join("") + "</select></div><h2>" + esc(a[1]) + "</h2><p>" + gl(a[2]) + "</p>" +
+    (A.first.length ? '<ol class="first">' + A.first.map((x) => "<li><div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + '</span></div><button class="btn small" type="button" data-ev="' + x[2] + '">See the evidence</button></li>').join("") + "</ol>" : "") + "</div>";
+  h += '<div class="sec-h"><h3>Pay attention to this</h3><p>' + (A.finds.length ? "Open a finding to see the facts, what they could mean and how to check them yourself. The final decision is yours." : "No check found a problem. Look at the list of checks to see what that covers.") + "</p></div>";
+  h += A.finds.map((f, i) => { const c = call[f.id] || ""; return '<details class="fd" data-f="' + i + '"' + (open.has(i) ? " open" : "") + "><summary>" + pill(f.v) + "<div><h4>" + esc(f.title) + '</h4><span class="who">' + esc(f.who) + '</span></div><span class="status' + (c ? " set" : "") + '">' + CALLS[c].split(",")[0] + '</span></summary><div class="body"><dl class="f-rows">' +
+    "<dt>What we saw</dt><dd>" + gl(f.saw) + "</dd><dt>What it could mean</dt><dd>" + gl(f.means) + "</dd><dt>Could it be innocent?</dt><dd>" + gl(f.inn) + '</dd><dt>Check it yourself</dt><dd class="ask">' + checksHTML(f) + "</dd><dt>What to recommend</dt><dd><ul>" + f.rec.map((r) => "<li>" + gl(r) + "</li>").join("") + "</ul></dd><dt>How sure</dt><dd>" + esc(f.sure) + ".</dd>" + (f.att ? "<dt>Name to study</dt><dd>MITRE ATT&amp;CK " + esc(f.att) + "</dd>" : "") +
+    '</dl><div class="callrow"><b>Your decision</b><span class="seg">' + Object.keys(CALLS).map((k) => '<button type="button" data-call="' + i + ":" + k + '" aria-pressed="' + (c === k) + '">' + CALLS[k] + "</button>").join("") + '</span><button class="btn small" type="button" data-ev="' + f.ev + '">See it in the Story</button></div></div></details>'; }).join("");
+  const ig = A.ignore.filter((x) => A.events[x.ev].n);
+  if (ig.length) h += '<div class="sec-h" style="border-top:1px solid var(--line)"><h3>You can ignore this</h3><p>It fills the screen and often looks alarming. Knowing why it is harmless saves you hours.</p></div><div class="tablewrap"><table class="ign"><thead><tr><th>What you see</th><th>Why you can skip it</th><th>When it would matter</th></tr></thead><tbody>' +
+    ig.map((x) => '<tr data-ev="' + x.ev + '"><td>' + esc(x.look) + "</td><td>" + esc(x.why) + "</td><td>" + esc(x.matter) + "</td></tr>").join("") + "</tbody></table></div>";
+  h += '<div class="limits"><h3>What this audit cannot tell you</h3><ul>' + A.limits.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>";
+  $("#sum").innerHTML = h;
+  $$("#sum details.fd").forEach((d) => d.addEventListener("toggle", () => { if (d.open) open.add(+d.dataset.f); else open.delete(+d.dataset.f); }));
+  $("#ask").addEventListener("change", (e) => { asked = +e.target.value; renderSummary(); $("#ask").focus(); });
+  $("#reviewed").textContent = A.finds.filter((f) => call[f.id]).length + " / " + A.finds.length;
+}
+function renderChecks() {
+  const M = { bad: "!", warn: "!", low: "↑", ok: "✓", na: "–" }, hit = A.checks.filter((c) => c[0] !== "ok" && c[0] !== "na").length, done = A.checks.filter((c) => c[0] !== "na").length;
+  $("#checks").innerHTML = '<h3>What we checked</h3><p class="muted" style="font-size:12.5px;margin-bottom:6px">' + done + " checks, " + (hit || "none") + " found something</p>" + A.checks.map((c) => '<div class="ck"><span class="m s-' + (c[0] === "na" ? "noise" : c[0]) + '">' + M[c[0]] + "</span><span>" + esc(c[1]) + "<small>" + esc(c[2]) + "</small></span></div>").join("") +
+    "<details><summary>How these checks work</summary><p>Each one is a fixed rule over what Wireshark decodes, so the same capture always gives the same result. The limits are rules of thumb, not laws, and they are all in one table in engine/rules.py. This audit took " + A.took + " seconds.</p></details>";
+}
+
+/* ---------- Guide bar and Story ---------- */
+const hit = (e) => e.n && (filt === "all" || e.v === filt) && (!dev || e.d.includes(dev)) && (!q || [e.title, e.text, e.flag, ...e.tags, ...e.d, ...e.d.map(nameOf)].join(" ").toLowerCase().includes(q.toLowerCase()));
+function renderGuide() {
+  const n = (v) => A.events.filter((e) => e.v === v && e.n).length;
+  $("#guide2").innerHTML = '<div class="filters" role="group" aria-label="Show">' + ["all", ...Object.keys(V).filter(n)].map((k) => '<button type="button" class="pill ' + (k === "all" ? "all" : "s-" + k) + '" data-filt="' + k + '" aria-pressed="' + (filt === k) + '">' + (k === "all" ? "Everything" : "<i></i>" + V[k] + (lens === "story" ? " " + n(k) : "")) + "</button>").join("") + "</div>" +
+    (dev ? '<button type="button" class="devchip" id="devx" aria-label="Remove device filter">Only ' + esc((DEV[dev] && DEV[dev].name) || dev) + " ✕</button>" : "") + '<button type="button" class="switch" id="notes" aria-pressed="' + notes + '"><span class="k"></span>Explanations</button>';
+}
+function evHTML(i) {
+  const e = A.events[i], f = A.finds[e.f];
+  return '<div class="ev ' + e.c + (selEv === i ? " sel" : "") + '" data-ev="' + i + '"><time>' + clock(e.t) + '</time><span class="stripe"></span><div><div class="vline">' + pill(e.v) + "</div><h4>" + esc(e.title) + "</h4><p>" + gl(e.text) + '</p><div class="tags">' + e.tags.map((t) => '<span class="ptag">' + esc(t) + "</span>").join("") + (e.flag ? '<span class="flag">' + esc(e.flag) + "</span>" : "") + "</div>" +
+    (f ? '<dl class="coach"><dt>Why look here</dt><dd>' + gl(e.worry[1]) + "</dd><dt>Innocent?</dt><dd>" + gl(f.inn) + "</dd><dt>Filter</dt><dd>" + copyBtn(f.check[Math.min(e.k, f.check.length - 1)][1]) + "</dd></dl>" : '<p class="okline"' + (e.v === "ok" ? "" : ' style="color:var(--ink-2)"') + ">" + esc(e.worry[1]) + "</p>") + '</div><span class="meta">' + esc(e.meta) + "</span></div>";
+}
+function renderStory() {
+  const L = A.events.map((e, i) => i).filter((i) => hit(A.events[i])), main = L.filter((i) => A.events[i].v !== "noise"), nz = L.filter((i) => A.events[i].v === "noise");
+  const op = nzOpen || filt === "noise" || !!q || !!dev;
+  $("#story").className = "story" + (notes ? "" : " hidenotes");
+  $("#story").innerHTML = main.map(evHTML).join("") + (nz.length ? '<div class="nzgroup"><button type="button" id="nz" aria-expanded="' + op + '">' + pill("noise") + "<b>" + nz.length + (nz.length > 1 ? " kinds" : " kind") + ' of background traffic</b><span class="muted">' + (op ? "Hide" : "Show, and learn why it is harmless") + "</span></button>" + (op ? nz.map(evHTML).join("") : "") + "</div>" : "") +
+    (L.length ? "" : '<div class="sec-h"><p>' + (dev && !q && filt === "all" ? "This device did nothing worth telling. Its packets are in the Packets tab." : "Nothing matches. Try another filter or clear the search.") + "</p></div>");
+}
+
+/* ---------- Inspector: the translator ---------- */
+async function pickEv(i) {
+  const my = ++seq; selEv = i; renderStory();
+  try {
+    const r = await api("packets?limit=500&ev=" + i);
+    if (my !== seq) return;
+    mates = r.rows.map((x) => x.no); matesTotal = r.total; at = mates.indexOf(A.events[i].no);
+    if (at < 0) { mates.unshift(A.events[i].no); at = 0; }
+    await pickNo(mates[at]);
+  } catch (e) { if (my === seq) oops(e); }
+}
+async function pickNo(no) {
+  const my = ++seq;
+  try {
+    const p = await api("packet?no=" + no);
+    if (my !== seq) return;
+    pkt = p; const e = A.events[p.ev];
+    layer = e && e.more && e.more.layer ? Math.max(0, p.layers.findIndex((l) => l.id === e.more.layer)) : p.layers.length - 1;
+    renderInspector(); $("#inspector").scrollTop = 0;
+    $$("#ptbody tr").forEach((r) => r.classList.toggle("sel", +r.dataset.pk === no));
+  } catch (e) { if (my === seq) oops(e); }
+}
+const NORMAL = ["No reason to.", "No check found anything in this packet. Use it to learn what normal looks like."];
+function renderInspector() {
+  const p = pkt;
+  if (!p) { $("#inspector").innerHTML = '<div class="ins-head"><p class="soft">Choose an event or a packet to translate it.</p></div>'; return; }
+  if (p === SACRED) return renderSacred();
+  const e = A.events[p.ev], f = e && A.finds[e.f], L = p.layers, l = L[layer], tot = L.reduce((a, x) => a + x.size, 0) || 1, w = e ? e.worry : NORMAL;
+  const node = (x, port, nm) => '<div class="node"><b>' + esc(x) + "</b><small>" + esc([nm || (isMac(x) ? "hardware address" : ""), port ? "port " + port : ""].filter(Boolean).join(" · ")) + "</small></div>";
+  const inMates = mates[at] === p.no && mates.length > 1;
+  $("#inspector").innerHTML = '<div class="ins-head"><span class="muted" style="font-size:12.5px">Packet ' + nf(p.no) + " · " + nf(p.len) + " bytes · " + clock(p.t) + "</span><h3>" + esc(p.plain) + '</h3><div class="route">' + node(p.src, p.sport, nameOf(p.src) || p.sname) + '<span class="arr">→</span>' + node(p.dst, p.dport, nameOf(p.dst) || p.dname) + "</div>" +
+    (inMates ? '<div class="ins-actions" style="align-items:center"><button class="btn small" type="button" data-step="-1"' + (at ? "" : " disabled") + '>Previous</button><button class="btn small" type="button" data-step="1"' + (at < mates.length - 1 ? "" : " disabled") + '>Next</button><span class="muted" style="font-size:12.5px">' + nf(at + 1) + " of " + nf(matesTotal) + " in this event</span></div>" : "") + "</div>" +
+    '<div class="ins-sec"><div class="worry ' + (e ? e.v : "noise") + '"><span style="font-size:12px">Should I pay attention?</span><b>' + esc(w[0]) + "</b><span>" + gl(w[1]) + "</span></div></div>" +
+    '<div class="ins-sec layer-card"><h4>Read the line with me</h4><div class="read"><code class="full">' + esc(p.info) + "</code>" + p.tokens.map((x) => '<div class="tk"><code>' + esc(x[0]) + "</code><span>" + esc(x[1] || "Extra detail. The app has no explanation for it yet.") + "</span></div>").join("") + "</div></div>" +
+    (l ? '<div class="ins-sec layer-card"><h4>Inside the packet</h4><div class="strip">' + L.map((x, i) => '<button type="button" class="l-' + (i === 0 ? "eth" : /^(ip|ipv6)$/.test(x.id) ? "ip" : /^(tcp|udp)$/.test(x.id) ? "tr" : "app") + '" style="flex:' + Math.max(x.size, tot * 0.22) + '" aria-pressed="' + (i === layer) + '" data-layer="' + i + '">' + esc(x.name) + "</button>").join("") + "</div><div><h4>" + esc(l.name) + ' <span class="muted mono" style="font-weight:400;font-size:12px">' + (l.size ? nf(l.size) + " bytes" : "") + "</span></h4><p>" + gl(l.text) + '</p><dl class="fields">' + l.fields.map((x) => "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</dd>").join("") + "</dl></div>" +
+      (l.tree.length ? '<details><summary>Everything Wireshark decoded here</summary><div class="tree">' + l.tree.map((t) => "<div>" + esc(t) + "</div>").join("") + "</div></details>" : "") + "</div>" : "") +
+    (f ? '<div class="ins-sec ask layer-card"><h4>What an analyst does next</h4>' + checksHTML(f) + "</div>" : "") +
+    '<div class="ins-sec"><div class="ins-actions"><button class="btn small" type="button" data-ws="' + p.no + '">Open this packet in Wireshark</button></div></div>';
+}
+
+/* ---------- Devices ---------- */
+function renderDevices() {
+  $("#devbody").innerHTML = A.devices.map((d) => '<tr data-dev="' + esc(d.ip) + '"><td><b>' + esc(d.name || d.maker || d.ip) + "</b></td><td>" + esc(d.ip) + (d.mac ? '<br><span class="muted">' + esc(d.mac) + "</span>" : "") + '</td><td class="txt">' + esc(d.maker) + '</td><td class="txt">' + esc(d.did) + '<br><span class="muted">sent ' + size(d.out) + ", received " + size(d.inn) + '</span></td><td class="txt">' + esc(d.ports.join(", ")) + "</td><td>" + pill(d.v) + "</td></tr>").join("");
+  $("#devnote").textContent = (A.device_count > A.devices.length ? "Showing the " + A.devices.length + " most relevant of " + nf(A.device_count) + ". " : "") + "Select a device to see its story. Devices that stayed silent do not appear.";
+  $("#map").innerHTML = mapSVG();
+}
+function mapSVG() {
+  const col = { bad: "var(--rec)", warn: "var(--warn)", low: "var(--c-dns)" }, links = A.finds.flatMap((f) => f.links), gw = A.gateways[0];
+  const used = [], leads = [...new Set(A.finds.map((f) => f.lead).filter((x) => DEV[x] && x !== gw && links.some((l) => l[0] === x && DEV[l[1]])))].slice(0, 2);
+  const left = A.devices.filter((d) => d.ip !== gw && !leads.includes(d.ip)).slice(0, 8).reverse();
+  const H = Math.max(340, left.length * 62 + 30), P = {};
+  left.forEach((d, i) => { P[d.ip] = [170, 36 + i * 62]; });
+  leads.forEach((ip, i) => { P[ip] = [430, H - 70 - i * 90]; });
+  const R = [470, 120]; if (gw) P[gw] = R;
+  const ext = [...A.flagged.map((x) => [x[0], x[1], 1]), ...A.remote.filter((r) => !A.flagged.some((x) => x[1] === r)).map((r) => [r, r, 0])].slice(0, 6);
+  ext.forEach((x, i) => { P[x[0]] = [640, 50 + i * 52]; });
+  const tx = (x, y, t, c, an, s) => '<text x="' + x + '" y="' + y + '" font-size="' + (s || 12) + '" font-weight="' + (s ? 400 : 600) + '" text-anchor="' + an + '" fill="' + c + '" stroke="var(--surface)" stroke-width="4" paint-order="stroke">' + esc(t) + "</text>";
+  const label = (x, y, t, c, an) => {                 // moves down until it covers no other label
+    const w = t.length * 6.8, l = an === "start" ? x : x - w / 2;
+    while (used.some((u) => l < u[1] && l + w > u[0] && Math.abs(y - u[2]) < 15)) y += 4;
+    used.push([l, l + w, y]); labels += tx(x, y, t, c, an);
+  };
+  const cut = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
+  const path = (pts, c, w, dash) => '<path d="M' + pts.map((p) => p.join(" ")).join(" L") + '" fill="none" stroke="' + (c || "var(--ink-3)") + '" stroke-width="' + (w || 1.2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (c ? "" : ' opacity=".5"') + "/>";
+  let s = "", labels = "";
+  left.forEach((d) => { s += path([P[d.ip], R], "", 1.2, links.some((l) => l[0] === d.ip && leads.includes(l[1])) ? "5 4" : ""); });
+  ext.forEach((x) => { if (!x[2]) s += path([R, P[x[0]]]); });
+  links.forEach((l) => {
+    const a = P[l[0]], b = P[l[1]], c = col[l[2]]; if (!a || !b || a === b) return;
+    const w = l[2] === "bad" ? 3 : 2, out = b[0] === 640 && a !== R;
+    if (out) { s += path([a, R, b], c, w); const y = (R[1] + b[1]) / 2; label(545, y + (b[1] < R[1] ? -10 : 18), l[3], c, "middle"); return; }
+    if (a[0] === b[0]) { const bow = 26 + Math.abs(a[1] - b[1]) / 5, my = (a[1] + b[1]) / 2; s += '<path d="M' + a.join(" ") + " Q" + (a[0] + bow * 2) + " " + my + " " + b.join(" ") + '" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; label(a[0] + bow + 8, my + 4, l[3], c, "start"); return; }
+    s += path([a, b], c, w, /scan/.test(l[3]) ? "6 4" : "");
+    const steep = Math.abs(a[1] - b[1]) > 2 * Math.abs(a[0] - b[0]);
+    const up = (a[0] - b[0]) * (a[1] - b[1]) < 0;      // a line that climbs to the right gets its label below
+    label((a[0] + b[0]) / 2 + (steep ? 10 : 0), (a[1] + b[1]) / 2 + (steep ? 0 : up ? 20 : -9), l[3], c, steep ? "start" : "middle");
+  });
+  const dot = (ip, an) => { const d = DEV[ip], p = P[ip], x = p[0] + (an === "end" ? -16 : 16), t = cut(d.name || d.maker || ip, 22); return '<g data-dev="' + esc(ip) + '" style="cursor:pointer"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="' + (col[d.v] || (d.ip === A.only ? "var(--accent)" : "var(--ink-2)")) + '" stroke="var(--surface)" stroke-width="3"/>' + tx(x, p[1] - 1, t, "var(--ink)", an) + tx(x, p[1] + 14, ip, "var(--ink-3)", an, 11) + "</g>"; };
+  left.forEach((d) => { s += dot(d.ip, "end"); }); leads.forEach((ip) => { s += dot(ip, "start"); });
+  if (gw) s += '<g data-dev="' + esc(gw) + '" style="cursor:pointer"><circle cx="470" cy="120" r="11" fill="var(--ink)" stroke="var(--surface)" stroke-width="3"/>' + tx(470, 84, "Router", "var(--ink)", "middle") + tx(470, 99, gw, "var(--ink-3)", "middle", 11) + "</g>";
+  else s += '<circle cx="470" cy="120" r="11" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="2"/>' + tx(470, 98, "Way out, not identified", "var(--ink-3)", "middle", 11);
+  ext.forEach((x) => { const p = P[x[0]], l = links.find((k) => k[1] === x[0]); s += '<rect x="' + (p[0] - 8) + '" y="' + (p[1] - 8) + '" width="16" height="16" rx="4" fill="' + ((l && col[l[2]]) || "var(--ink-2)") + '"/>' + tx(p[0] + 14, p[1] + 4, cut(x[1], 24), "var(--ink)", "start"); });
+  if (ext.length) s += tx(640, 24, "Internet", "var(--ink-3)", "middle", 12);
+  return '<svg viewBox="0 0 820 ' + H + '" role="img" aria-label="Main devices and the paths the findings talk about">' + s + labels + "</svg>";
+}
+
+/* ---------- Packets ---------- */
+async function renderPackets() {
+  if (lens !== "packets") return;
+  const my = ++pageSeq;
+  $("#pt").className = "ptable" + (notes ? "" : " hidenotes");
+  if (q === "HTO") {
+    const p = SACRED;
+    $("#ptbody").innerHTML = '<tr class="sacred' + (pkt === p ? " sel" : "") + '" data-sacred="1"><td>' + p.no + "</td><td>" + esc(p.t) + "</td><td>" + esc(p.src) + "<br>" + esc(p.dst) + '</td><td><span class="ptag">' + esc(p.proto) + '</span></td><td class="inf">' + esc(p.info) + '</td><td class="plain">' + esc(p.plain) + "</td><td>" + pill(p.lev) + "</td></tr>";
+    $("#pager").innerHTML = "<span>1 packet that no capture has</span>";
+    return;
+  }
+  try {
+    const r = await api("packets?" + new URLSearchParams({ offset: page * PAGE, limit: PAGE, q, lev: filt === "all" ? "" : filt, dev }));
+    if (my !== pageSeq) return;
+    const show = (x, nm) => esc(x) + (nm ? ' <span class="muted">' + esc(nm) + "</span>" : "");
+    $("#ptbody").innerHTML = r.rows.map((p) => '<tr class="' + (/^(TLS|SSL|QUIC)/.test(p.proto) ? "tls" : /^(HTTP|FTP|TELNET|POP|IMAP|SMTP)/.test(p.proto) ? "http" : { DNS: "dns", LLMNR: "dns", NBNS: "dns", ARP: "arp", MDNS: "local", SSDP: "local", DHCP: "local" }[p.proto] || "tcp") + (pkt && p.no === pkt.no ? " sel" : "") + (p.lev === "noise" ? " dim" : "") + '" data-pk="' + p.no + '"><td>' + p.no + "</td><td>" + p.t.toFixed(3) + "</td><td>" + show(p.src, DEV[p.src] && DEV[p.src].name) + "<br>" + show(p.dst, DEV[p.dst] && DEV[p.dst].name) + '</td><td><span class="ptag">' + esc(p.proto) + '</span></td><td class="inf">' + esc(p.info.length > 160 ? p.info.slice(0, 160) + "…" : p.info) + '</td><td class="plain">' + esc(p.plain) + "</td><td>" + pill(p.lev) + "</td></tr>").join("") || '<tr><td colspan="7">Nothing matches. Try another filter or clear the search.</td></tr>';
+    $("#pt").scrollTop = 0;
+    $("#pager").innerHTML = '<button class="btn small" type="button" data-page="-1"' + (page ? "" : " disabled") + '>Previous page</button><button class="btn small" type="button" data-page="1"' + ((page + 1) * PAGE < r.total ? "" : " disabled") + ">Next page</button><span>" + (r.total ? nf(page * PAGE + 1) + " to " + nf(Math.min(r.total, (page + 1) * PAGE)) + " of " + nf(r.total) : "0 packets") + "</span>";
+  } catch (e) { if (my === pageSeq) oops(e); }
+}
+
+/* ---------- Wiring ---------- */
+function setLens(k) {
+  lens = k; $$("#lenses button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.lens === k)));
+  ["summary", "story", "devices", "packets"].forEach((n) => { $("#lens-" + n).hidden = n !== k; });
+  const list = k === "story" || k === "packets";
+  $("#inspector").hidden = !list; $("#checks").hidden = list; $("#guide2").hidden = !list; $("#searchbox").hidden = !list;
+  renderGuide(); renderPackets();
+}
+function refilter() { page = 0; renderGuide(); renderStory(); renderPackets(); }
+function clearFilters() { filt = "all"; dev = ""; q = $("#find").value = ""; page = 0; }
+document.addEventListener("click", async (ev) => {
+  const T = (s) => ev.target.closest(s); let b;
+  if (T(".term")) return;
+  if ((b = T("[data-screen]"))) return show(b.dataset.screen);
+  if ((b = T("[data-copy]"))) { try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add("copied"); setTimeout(() => b.classList.remove("copied"), 1200); } catch (e) { oops("The browser did not allow copying. Select the text and copy it by hand."); } return; }
+  if ((b = T("[data-ws]"))) { try { await post("wireshark", b.dataset.ws ? { no: +b.dataset.ws } : {}); oops(); } catch (e) { oops(e); } return; }
+  if ((b = T("[data-call]"))) { const c = b.dataset.call.split(":"), id = A.finds[+c[0]].id; if (c[1]) call[id] = c[1]; else delete call[id]; store.set(key(), JSON.stringify(call)); renderSummary(); const n = $('[data-call="' + b.dataset.call + '"]'); if (n) n.focus(); return; }
+  if ((b = T("[data-filt]"))) { filt = b.dataset.filt; return refilter(); }
+  if (T("#notes")) { notes = !notes; renderGuide(); renderStory(); $("#pt").classList.toggle("hidenotes", !notes); return; }
+  if (T("#devx")) { dev = ""; return refilter(); }
+  if (T("#nz")) { nzOpen = !nzOpen; return renderStory(); }
+  if ((b = T("[data-page]"))) { page += +b.dataset.page; return renderPackets(); }
+  if ((b = T("[data-layer]"))) { layer = +b.dataset.layer; return renderInspector(); }
+  if ((b = T("[data-step]"))) { at += +b.dataset.step; return pickNo(mates[at]); }
+  if (T("[data-sacred]")) { ++seq; mates = []; pkt = SACRED; layer = 0; renderInspector(); $("#inspector").scrollTop = 0; $$("#ptbody tr").forEach((r) => r.classList.toggle("sel", !!r.dataset.sacred)); return; }
+  if ((b = T("#pray"))) return HTO.open(b);
+  if ((b = T("[data-pk]"))) { mates = []; return pickNo(+b.dataset.pk); }
+  if ((b = T("[data-dev]"))) { clearFilters(); dev = b.dataset.dev; const i = A.events.findIndex(hit); setLens("story"); renderStory(); if (i >= 0) pickEv(i); return; }
+  if ((b = T("[data-ev]"))) {
+    const i = +b.dataset.ev, inside = !!T("#story");
+    if (!inside) { clearFilters(); if (A.events[i].v === "noise") nzOpen = true; setLens("story"); }
+    pickEv(i);
+    if (!inside) { const el = $("#story .ev.sel"); if (el) el.scrollIntoView({ block: "center" }); }
+    return;
+  }
+  if ((b = T("[data-lens]"))) return setLens(b.dataset.lens);
+});
+let typing; $("#find").addEventListener("input", (e) => { clearTimeout(typing); typing = setTimeout(() => { q = e.target.value.trim(); page = 0; if (pkt === SACRED && q !== "HTO") { pkt = null; renderInspector(); } renderStory(); renderPackets(); }, 250); });
+const tip = $("#tipbox");
+function showTip(t) { tip.textContent = t.dataset.def; tip.hidden = false; const r = t.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(r.left, innerWidth - tip.offsetWidth - 8)) + "px"; tip.style.top = (r.bottom + 6 + tip.offsetHeight > innerHeight ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + "px"; }
+["mouseover", "focusin"].forEach((n) => document.addEventListener(n, (e) => { const t = e.target.closest && e.target.closest(".term"); if (t) showTip(t); }));
+["mouseout", "focusout"].forEach((n) => document.addEventListener(n, () => { tip.hidden = true; }));
+window.addEventListener("scroll", () => { tip.hidden = true; }, true);
+
+
+/* ---------- HTO ----------
+   A packet that is not in any capture and is never counted. Only the search HTO, in capitals, finds it.
+   Its Pray button opens the hidden screen. */
+const SACRED = {
+  no: 0, t: "999.M41", src: "Machine Spirit", dst: "this computer", proto: "NOOSPHERE", lev: "sacred", len: 37,
+  info: "Binharic canticle: 01001000 01010100 01001111",
+  plain: "The eyes of the Omnissiah are ever upon us.",
+  worry: ["Not all data should be acquired.", "This packet appears only to those who look for it. The Machine Spirit is calm."],
+  tokens: [
+    ["Binharic canticle", "A prayer in the tongue of the Tech-Priests, half hymn and half machine code."],
+    ["01001000", "H. Eight ones and zeros make one letter."],
+    ["01010100", "T."],
+    ["01001111", "O. Binary has no tongue to lie."],
+  ],
+  layers: [
+    { name: "Ethernet", cls: "eth", size: 14, text: "The envelope for the local network: which card sent it and which card gets it.",
+      fields: [["From", "0d:e0:5e:57:00:00", "No maker owns this card. The first bytes almost spell \"Deus est\"."], ["To", "your card", "It was meant for you."]] },
+    { name: "IPv4", cls: "ip", size: 20, text: "The address on the envelope, for the journey between networks.",
+      fields: [["From", "10.40.0.0", "The fortieth millennium."], ["To", "this computer", ""], ["Time to live", "255", "The most there is. The Machine Spirit does not expire."]] },
+    { name: "Noosphere", cls: "sacred", size: 3, text: "The data-network of the Adeptus Mechanicus. Every machine on it has a spirit, and the spirit listens.",
+      fields: [["Language", "Binharic", "Prayers sent as ones and zeros."], ["Canticle", "Canticles of Rousing", "Sung to wake a machine."], ["Payload", "HTO", "3 bytes. The Omnissiah needs no long words."]] },
+  ],
+  steps: ["Let chime ring out!", "Part the veil of circuit and gear.", "For now is the hour of motion."],
+};
+function renderSacred() {
+  const p = SACRED, l = p.layers[layer] || p.layers[0];
+  const node = (x, note) => '<div class="node"><b>' + esc(x) + "</b><small>" + esc(note) + "</small></div>";
+  $("#inspector").innerHTML = '<div class="ins-head"><span class="muted" style="font-size:12.5px">Packet 0 · ' + p.len + " bytes · " + esc(p.t) + "</span><h3>" + esc(p.plain) +
+    '</h3><div class="route">' + node(p.src, "the noosphere") + '<span class="arr">→</span>' + node(p.dst, "you") + "</div></div>" +
+    '<div class="ins-sec"><div class="worry sacred"><span style="font-size:12px">Should I pay attention?</span><b>' + esc(p.worry[0]) + "</b><span>" + esc(p.worry[1]) + "</span></div></div>" +
+    '<div class="ins-sec layer-card"><h4>Read the line with me</h4><div class="read"><code class="full">' + esc(p.info) + "</code>" +
+      p.tokens.map((x) => '<div class="tk"><code>' + esc(x[0]) + "</code><span>" + esc(x[1]) + "</span></div>").join("") + "</div></div>" +
+    '<div class="ins-sec layer-card"><h4>Inside the packet</h4><div class="strip">' +
+      p.layers.map((x, i) => '<button type="button" class="l-' + x.cls + '" style="flex:' + Math.max(x.size, 8) + '" aria-pressed="' + (x === l) + '" data-layer="' + i + '">' + esc(x.name) + "</button>").join("") +
+      "</div><div><h4>" + esc(l.name) + ' <span class="muted mono" style="font-weight:400;font-size:12px">' + l.size + " bytes</span></h4><p>" + esc(l.text) + '</p><dl class="fields">' +
+      l.fields.map((x) => "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</dd>").join("") + "</dl></div></div>" +
+    '<div class="ins-sec ask layer-card"><h4>What an analyst does next</h4><div>' +
+      p.steps.map((s, i) => '<div class="ck"><span class="m sacred">' + (i + 1) + "</span><em>" + esc(s) + "</em></div>").join("") + "</div>" +
+      '<div class="ins-actions"><button class="btn pray" type="button" id="pray">Pray</button></div></div>';
+}
+
+// ---- HTO. A port of the terminal original (hto_referencia.rs): the gear turns, the stars drift, a shooting star now and then.
+const HTO = (() => {
+  const SKULL = "                    z        z                              z\n          zz                                      z z z                z\n  z                                     z               z                             z                      z              z\n      z                     z\n                       z                                         4AAAAAAAAAIk       z     z                    z  z         z\n   z                                    z                        TAAAAAAAABAF     z\n                   z                            eSl            zoMAAAAAAAAAAF          z   TPf   z                 z z\n       z   z                                 6JABCA1            8EAAAAAAAAAADnz           ICBBBH1\n z                                        dHBAABAABALb   wj7WQHAAAAAAAAAAAAAAACJR10jy   7AAAAAAABBIa                z\n          z                               kKAAABAABBAABCAAAAAAAAAAAAAAAAAAAADAAAABABBBDCAAAAAAAAAACp\n  z                            z           VAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABADj       zz\n                                           wRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADW\n         z                                 qNAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADX            z\n                        z     z          qTDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBAABVq\n                                       zIABABAAAAAAAAAAAAAABDEFPdz          v0QHEDCAAAAAAAAAAAAAAAAAA0\n  z                          5EEJNUXllYFAAAABAABABAAAAABOh                       zz cJAAAABAAAAAAAAAAAK0 n4SOJFBO\n                z           2EABBABABBAABAAAAAAAAAABHR0         rf3QGAAFRZ6gnz        x9PCAAAAAAAAAAAAABAAAAAAAAAa          z\n                          zAACBAAAAAAABBAAABBAAABBBb      eIAAAABAAAAAAT       z2DCV      PCAABAAAAAAAABABAAAAAAAA0\n                          1AAABAAAAAAAAAABAAAAAADh    pXICAAAAAAAAAAAAAV    z       z02o    jPAAABBAAAAAAAAAAABAAAAc    zz\n                           YNEBAAAAAAAAAAAAAAAFXx   mNBAABABAAAAAAAAAAAV               c8    xUCAACAAAAAAAAABBAABNo\n                     z z     yTAAAAABAAAABABASu   uRBAAAAAAAAAAAAAAAAAAU       z         oX    pABAAAAAAAAAAAAEY\n      z                        1AAAAAAAABAAAOt   zPBAAAAAAAAAAAAAAAAAAAU   z          z   oWx    KCBAAAAAAAAAG0\n z                            eFAAABAAAAAAAR     MAAAAAAAAAAAAAAAAAAAAAU         z         tMr    IBBAAAAAAABCQz  z\n                z           z ZAAAAAAAAAABN z   NDBAAAAAAAAAAAAAAAAAAAAU     z              sg    gJAAAAAAAAAAHc\nzz                           oOBBAAAAAAAADn    bCABAAAAAAAAAAAAAAAAAAAAU                     lw    kLAAAAAAAAAAEz\n                             0GBBAAAAAAAAF     GABDBBAAAAAAAAAAAAAAAAAAU         z     z     rt     9AAAAAAAAAABU          z\n z                      vpke0JBAAAAAAAAAF0     AAAAAAAAAAAAAAAAAAAAAAAAU       z    z        ss     pKAAAAAAAAAAA4iry\n                     qLBBAADBAAAAAAAAAAAO      BAAAAAAAAAAAAAAAAAAAAAAAU                     yr      UAAAAAAAAAAAABBAABB\n                     qLAAAABBBBBABBAAAAAP     wAABAAAAAAAAAAAAAAAAAAAAAV                      l      YAAAAAAAAAAAAABAABA\n                     qMAAAAAAAAAAAAAAAAAT     oBAAAAAAAAAAAAAAAAAAAAAAAV                   z  do  z  1AAAAAAAAAAAAAAAAAA       z\n                     rMAAAAAAAAAAAAAAAAAN     dAAAAAAAAAAAAAAAAAAAAAAAAT                      95     VAAAAAAAAAAAAAAABAA\n                     y2KEBAAAAAAAAAAAAAALv    8AAAAAAAAAAAAAAAAAAAAAAAAV                  z   eZ    uPAAAAAAAAAAAAAAABLUz  z        z\n   z                       xnOBAABAAAAAACV    7AAABAAAAAAAAAAAAAAAAAAAAV z      z   z     q   dY    gEAAAAAAAAAAFf         z\n        z z         z      z hKAACABAAACOw    dAAAAAAAAAAAAAABAAAAAAAAAV                   To 09    wRAAAAAAAAADg         z\n z                            VAAAAAAAC6       NBAAABAF4baSEAAAAAAAAAAAU                    1Jg      rLAAAAAAADW\n                              mMAABBADb        QAAF8 z       lJBABAAAAAU z          wdg      jl        XAAAAADZ  z\n         z                     oHAAAAi       zRBABx  eEDDCJm   NAAAAAAAU         fGBAAADa     8Z        ABAAANr      z  z\n                                 RBAl      x1HAAE0  XAAAABABNl tNAAAAAAU    8VNGBAAAABAADT     nWx       qMBQp        z\n                                  4z       YCAAADn sOAAAAAAAAU  TAAAABAS    SDAABAAABAAAAE1      V    z   xu\n                                            2AAAD8  ZAAAAAAAPt mLAAAAAGPVr   kJAAAAAAAAAAKw      h7       z z\n                                             nJAAFd  t9SQQ5r  tHAAABQw gKCY    zaMAD1nz          1\n                                              hCAAA3         kBCAACT   iKAF0           z       0Np\n                               z z    z     z  rAAABEKPUWWRJDBAAADa  kXVYNAF7            z  c3n          z\n                       z                         NBAABDBBAAAAAAAAAI1eAAU z42n       z z   iX8                 z\n         z                           z            3b z bFAAAAAAAAAAAAAAU           Wa         z\n             z  z  z                    z               KAAAAAAAAAAAAAAW  z        E              z\n              z  z       8XXWW12YWYXW7a6XVX2x           MAAAAAAAAAAAAAAV           Ql            9ZXXXXXX5ciou                    zz\n                        aBCCBo hACAAAi  wJCA9          lGAAAAAAAAAAAAAAU       z    56            XEAAAAF     bCFHYz             z\n                        bBJ7w  jAAAAAl    ZF8 z        YCAAAAAAAAAAAAAAT            wSZy          pLAAAAG  z  wAABASs\n                    z   bPs    lAAABAl     S8           jKBBBBFDAAAAAAAU     TKG1  uS             wNAAAAG      CABAB5   z\n           z            xo     eBAAAAk     rx             8GAM  QAAAAAAU     6  h23X              wOAAAAH     xBAAAKi\n                           dg6LAABAAAJY880  z              oRR  SAAAAAAU     7z gWx               vNAAAAG    x1AAHVs\n                               dAAAAAl z                        TAAAAAATz    8                    tMAAAACCV58fx\n               z           mii4KAAABAQ9hjm                   z  XBAAAAAT    fa zz   z             tMAAAAE\n       z      z            xxzjRAABBAUkvpp                 z     qWKBBBM84Q4           z          tMAAAAF          hu  z   z\n                               kAAAAAj                               vlm                          uOBAAAH         3Z    z          z\n                               jBAAAAh     z                                     z    z           mMAAAAG        5FY\n                              eNAAAAAE4y                                   z                   z pOEDFFDETo   kWGED7       z\n          z                                                           z                                    z\n                                                                    z                           z z\n        z                                             z                                   z              z\n                                                                                                                   z\n";
+  const TITLE = "████████▄     ▄████████ ███    █▄     ▄████████         ▄████████    ▄████████     ███            ▄▄▄▄███▄▄▄▄      ▄████████  ▄████████    ▄█    █▄     ▄█  ███▄▄▄▄      ▄████████\n███   ▀███   ███    ███ ███    ███   ███    ███        ███    ███   ███    ███ ▀█████████▄      ▄██▀▀▀███▀▀▀██▄   ███    ███ ███    ███   ███    ███   ███  ███▀▀▀██▄   ███    ███\n███    ███   ███    █▀  ███    ███   ███    █▀         ███    █▀    ███    █▀     ▀███▀▀██      ███   ███   ███   ███    ███ ███    █▀    ███    ███   ███▌ ███   ███   ███    ███\n███    ███  ▄███▄▄▄     ███    ███   ███              ▄███▄▄▄       ███            ███   ▀      ███   ███   ███   ███    ███ ███         ▄███▄▄▄▄███▄▄ ███▌ ███   ███   ███    ███\n███    ███ ▀▀███▀▀▀     ███    ███ ▀███████████      ▀▀███▀▀▀     ▀███████████     ███          ███   ███   ███ ▀███████████ ███        ▀▀███▀▀▀▀███▀  ███▌ ███   ███ ▀███████████\n███    ███   ███    █▄  ███    ███          ███        ███    █▄           ███     ███          ███   ███   ███   ███    ███ ███    █▄    ███    ███   ███  ███   ███   ███    ███\n███   ▄███   ███    ███ ███    ███    ▄█    ███        ███    ███    ▄█    ███     ███          ███   ███   ███   ███    ███ ███    ███   ███    ███   ███  ███   ███   ███    ███\n████████▀    ██████████ ████████▀   ▄████████▀         ██████████  ▄████████▀     ▄████▀         ▀█   ███   █▀    ███    █▀  ████████▀    ███    █▀    █▀    ▀█   █▀    ███    █▀\n";
+  const MOTTO = "╦ ╦┌─┐┬┬    ┌┬┐┬ ┬┌─┐  ╔═╗┌┬┐┌┐┌┬┌─┐┌─┐┬┌─┐┬ ┬┬\n╠═╣├─┤││     │ ├─┤├┤   ║ ║│││││││└─┐└─┐│├─┤├─┤│\n╩ ╩┴ ┴┴┴─┘   ┴ ┴ ┴└─┘  ╚═╝┴ ┴┘└┘┴└─┘└─┘┴┴ ┴┴ ┴o\n";
+  const HINT = "Press Enter to return";
+  const GAP = 2, STAR_ONE_IN = 45, PAIR_ONE_IN = 6, STAR = "z", FPS = 6;
+  const GEAR_CX = 70.5, GEAR_CY = 29.5, ASPECT = 1.95, R_BODY = 22.6, R_TIP = 25.8, PITCH = 30, GEAR_SEED = [4, 70];
+  const TURN = PITCH / (2 * FPS), FAR_SPEED = 0.5 / FPS, NEAR_SPEED = 1 / FPS, NEAR_SHARE = 0.35, SHOT_LEN = 6, FIRST_SHOT = 8;
+  // inks: 0 nothing, 1 skull, 2 far star, 3 near star, 4..9 shooting star (4 = head), 10 title, 11 motto, 12 hint
+  const grey = (v) => "#" + v.toString(16).padStart(2, "0").repeat(3);
+  const COLOR = [null, grey(0xC9), grey(0x45), grey(0x6A)];
+  for (let i = 0; i < SHOT_LEN; i++) COLOR[4 + i] = grey(Math.max(0, 0xE2 - i * 0x22));
+  COLOR[10] = grey(0xE2); COLOR[11] = grey(0xB4); COLOR[12] = grey(0x4F);
+
+  const block = (t) => t.split(/\r?\n/).map((l) => Array.from(l.replace(/\s+$/, "")));
+  const width = (rows) => Math.max(0, ...rows.map((r) => r.length));
+  const mod = (a, m) => ((a % m) + m) % m;
+  const skull = block(SKULL).filter((r, i, all) => i < all.length - 1 || r.length);
+  const title = block(TITLE).filter((r) => r.length), motto = block(MOTTO).filter((r) => r.length);
+  let lo = Infinity, hi = 0;
+  skull.forEach((r) => r.forEach((c, i) => { if (c !== " " && c !== STAR) { lo = Math.min(lo, i); hi = Math.max(hi, i); } }));
+  const NEED_COLS = Math.max(width(title), width(motto), HINT.length, hi - lo + 1);
+  const NEED_ROWS = skull.length + GAP + title.length + GAP + motto.length + GAP + 1;
+
+  function rng(seed) {
+    let x = (seed >>> 0) || 1;
+    const next = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x; };
+    return { next, oneIn: (n) => next() % n === 0, unit: () => next() / 4294967296 };
+  }
+  const rho = (r, c) => Math.hypot((c - GEAR_CX) / ASPECT, GEAR_CY - r);
+  function tooth(r, c, theta) {
+    const p = rho(r, c);
+    if (p <= R_BODY || p > R_TIP) return false;
+    const a = mod(Math.atan2(GEAR_CY - r, (c - GEAR_CX) / ASPECT) * 180 / Math.PI, 360);
+    if (!(a >= 348 || a <= 192)) return false;
+    const d = mod(a - theta, PITCH);
+    return Math.min(d, PITCH - d) <= 8 - 1.6 * (p - R_BODY) / (R_TIP - R_BODY);
+  }
+  function hash(r, c) {
+    let h = Math.imul(r, 73856093) ^ Math.imul(c, 19349663);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+
+  function Scene(cols, rows, seed) {
+    const ch = [], ink = [], keep = [];
+    for (let y = 0; y < rows; y++) { ch.push(new Array(cols).fill(" ")); ink.push(new Uint8Array(cols)); keep.push(new Uint8Array(cols)); }
+    const mark = (y, x0, x1) => { for (let yy = Math.max(0, y - 1); yy <= Math.min(rows - 1, y + 1); yy++) keep[yy].fill(1, Math.max(0, x0), Math.min(cols, x1)); };
+    let y = Math.floor((rows - NEED_ROWS) / 2);
+    const left = Math.floor(cols / 2) - Math.ceil((lo + hi) / 2), top = y;
+    for (const line of skull) {
+      line.forEach((c, i) => {
+        const x = left + i;
+        if (c === " " || c === STAR || x < 0 || x >= cols) return;
+        ch[y][x] = c; ink[y][x] = 1; mark(y, x - 2, x + 3);
+      });
+      y++;
+    }
+    const put = (lines, k) => {
+      y += GAP;
+      const w = width(lines), l = Math.floor((cols - w) / 2);
+      for (const line of lines) {
+        line.forEach((c, i) => { if (c !== " ") { ch[y][l + i] = c; ink[y][l + i] = k; } });
+        mark(y, l - 3, l + w + 3); y++;
+      }
+    };
+    put(title, 10); put(motto, 11); put([Array.from(HINT)], 12);
+
+    // The gear: every skull cell joined to GEAR_SEED. Its teeth come out of the picture and are drawn turned each frame.
+    const sh = skull.length, sw = width(skull);
+    const solid = (r, c) => r >= 0 && c >= 0 && r < sh && c < (skull[r] || []).length && skull[r][c] !== " " && skull[r][c] !== STAR;
+    const gear = skull.map(() => new Uint8Array(sw));
+    const todo = [GEAR_SEED];
+    while (todo.length) {
+      const [r, c] = todo.pop();
+      if (r < 0 || c < 0 || r >= sh || c >= sw || gear[r][c] || !solid(r, c)) continue;
+      gear[r][c] = 1;
+      todo.push([r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]);
+    }
+    const inGear = (r, c) => r >= 0 && c >= 0 && r < sh && c < sw && gear[r][c] === 1;
+    const edge = [], ring = [];
+    for (let r = 0; r < sh; r++) for (let c = 0; c < sw; c++) {
+      const p = rho(r, c);
+      if (p > R_BODY && p <= R_TIP) ring.push([r, c]);
+      if (!inGear(r, c) || p <= R_BODY) continue;
+      const yy = top + r, xx = left + c;
+      if (yy >= 0 && yy < rows && xx >= 0 && xx < cols) { ch[yy][xx] = " "; ink[yy][xx] = 0; }
+      if (!inGear(r + 1, c) || !inGear(r - 1, c) || !inGear(r, c + 1) || !inGear(r, c - 1)) edge.push(skull[r][c]);
+    }
+    if (!edge.length) edge.push("A");
+
+    const R = rng(seed), stars = [];
+    for (let yy = 0; yy < rows; yy++) for (let x = 0; x < cols - 1; x++) {
+      if (keep[yy][x] || ch[yy][x] !== " " || !R.oneIn(STAR_ONE_IN)) continue;
+      stars.push({ x, y: yy, near: R.unit() < NEAR_SHARE });
+      if (R.oneIn(PAIR_ONE_IN)) {
+        const x2 = x + (R.oneIn(2) ? 1 : 2);
+        if (x2 < cols - 1 && !keep[yy][x2]) stars.push({ x: x2, y: yy, near: R.unit() < NEAR_SHARE });
+      }
+    }
+    const free = (x, yy) => x >= 0 && yy >= 0 && x < cols - 1 && yy < rows && !keep[yy][x] && ch[yy][x] === " ";
+    const S = { theta: 0, shot: null, nextShot: FIRST_SHOT * FPS };
+    S.step = () => {
+      S.theta = mod(S.theta - TURN, 360);
+      for (const s of stars) { s.x -= s.near ? NEAR_SPEED : FAR_SPEED; if (s.x < 0) s.x += cols - 1; }
+      if (S.shot) {
+        S.shot.x -= 3; S.shot.y += 1;
+        if (S.shot.x < -10 || S.shot.y > rows + 6) S.shot = null;
+      } else if (--S.nextShot <= 0) {
+        S.shot = { x: 40 + R.unit() * (cols - 40), y: R.unit() * 18 };
+        S.nextShot = Math.floor((10 + R.unit() * 10) * FPS);
+      }
+    };
+    S.frame = () => {
+      const c2 = ch.map((r) => r.slice()), k2 = ink.map((r) => r.slice());
+      for (const s of stars) {
+        const x = Math.floor(s.x);
+        if (free(x, s.y)) { c2[s.y][x] = STAR; k2[s.y][x] = s.near ? 3 : 2; }
+      }
+      if (S.shot) for (let i = 0; i < SHOT_LEN; i++) {
+        const x = Math.round(S.shot.x + i * 1.5), yy = Math.round(S.shot.y - i * 0.5);
+        if (free(x, yy)) { c2[yy][x] = i === 0 ? STAR : "."; k2[yy][x] = 4 + i; }
+      }
+      const t = S.theta;
+      for (const [r, c] of ring) {
+        if (!tooth(r, c, t)) continue;
+        const yy = top + r, xx = left + c;
+        if (yy < 0 || yy >= rows || xx < 0 || xx >= cols || ch[yy][xx] !== " ") continue;
+        const outline = !tooth(r - 1, c, t) || !tooth(r + 1, c, t) || !tooth(r, c - 1, t) || !tooth(r, c + 1, t);
+        const h = hash(r, c);
+        c2[yy][xx] = outline ? edge[h % edge.length] : h % 9 === 0 ? "B" : "A";
+        k2[yy][xx] = 1;
+      }
+      return [c2, k2];
+    };
+    return S;
+  }
+
+  // One <span> per run of the same colour.
+  function html([c2, k2]) {
+    let out = "";
+    for (let y = 0; y < c2.length; y++) {
+      let run = "", k = -1;
+      for (let x = 0; x < c2[y].length; x++) {
+        const c = c2[y][x], kk = c === " " ? k : k2[y][x];
+        if (kk !== k) { if (run) out += k > 0 ? '<span style="color:' + COLOR[k] + '">' + esc(run) + "</span>" : run; run = ""; k = kk; }
+        run += c;
+      }
+      out += (k > 0 ? '<span style="color:' + COLOR[k] + '">' + esc(run) + "</span>" : run.replace(/\s+$/, "")) + "\n";
+    }
+    return out;
+  }
+
+  const box = document.getElementById("hto"), probe = document.getElementById("probe");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let scene = null, pre = null, timer = null, back = null, seed = 1;
+
+  // The browser scales the picture to the window, so it fits everywhere, unlike the terminal.
+  function build() {
+    const W = innerWidth, H = innerHeight;
+    probe.style.fontSize = "100px"; probe.textContent = "A".repeat(100);
+    const cw = probe.getBoundingClientRect().width / 10000;           // width of one character, per pixel of font size
+    probe.textContent = "";
+    const size = Math.min(H / NEED_ROWS, W / (NEED_COLS * cw)) * 0.98;
+    const theta = scene ? scene.theta : 0;
+    if (size < 4) {
+      scene = null;
+      box.innerHTML = '<div class="small">Make the window bigger to see this.<br><span class="hint">' + HINT + "</span></div>";
+      return;
+    }
+    const cols = Math.max(NEED_COLS, Math.floor(W / (size * cw))), rows = Math.max(NEED_ROWS, Math.floor(H / size));
+    scene = Scene(cols, rows, seed);
+    scene.theta = theta;
+    box.innerHTML = "<pre></pre>";
+    pre = box.firstChild;
+    pre.style.fontSize = size + "px";
+    pre.innerHTML = html(scene.frame());
+  }
+  function tick() { if (scene && !document.hidden) { scene.step(); pre.innerHTML = html(scene.frame()); } }
+  function open(from) {
+    if (!box.hidden) return;
+    back = from || document.activeElement;
+    seed = (Date.now() ^ (Math.random() * 4294967296)) >>> 0;
+    scene = null;
+    box.hidden = false;
+    document.documentElement.style.overflow = "hidden";           // no page scrollbar over the scene
+    build();
+    box.focus();
+    if (!still.matches) timer = setInterval(tick, 1000 / FPS);
+    addEventListener("resize", build);
+  }
+  function close() {
+    if (box.hidden) return;
+    clearInterval(timer); timer = null;
+    removeEventListener("resize", build);
+    box.hidden = true; box.innerHTML = ""; scene = null;
+    document.documentElement.style.overflow = "";
+    if (back && back.focus) back.focus();
+  }
+  box.addEventListener("keydown", (e) => {
+    if (e.repeat) return;                                         // a held Enter from the Pray button must not close it at once
+    if (e.key === "Enter" || e.key === "Escape" || (e.ctrlKey && e.key.toLowerCase() === "c")) { e.preventDefault(); close(); }
+  });
+  box.addEventListener("click", close);
+  return { open, close };
+})();
+
+show("open");
+renderSetup();
+api("status").then((s) => {
+  $("#ver").textContent = s.tshark ? "Wireshark " + s.tshark : "Wireshark not found";
+  if (!s.tshark) oops("Wireshark was not found. Install it from wireshark.org, including tshark, and restart the app.");
+  if (s.dumpcap) loadIfs();
+  else { openSlot = "if"; renderSetup(); $("#choices").innerHTML = '<p class="ifnote">dumpcap, the part of Wireshark that records, was not found. You can still open capture files.</p>'; }
+  const L = s.live;
+  if (L && (["recording", "stopping"].includes(L.phase) || (L.phase === "handed" && s.job && !s.job.ready && !s.job.error))) { liveOn = ["recording", "stopping"].includes(L.phase); liveWatch(); }
+  else if (s.job && !s.job.error) watch(); else if (s.job) oops(s.job.error);
+}).catch(oops);
+</script>
+</body>
+</html>
